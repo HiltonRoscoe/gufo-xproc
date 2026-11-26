@@ -1,0 +1,82 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xproc#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlbase#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri> ;
+    dc:title "gUFO-XProc spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for XProc Version 1.0, W3C Recommendation 11 May 2010.
+        This is not XProc 3.0. No domain class is declared here.
+        Classes are in ontology/pipeline.ttl, after the rows below.
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xproc:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+
+        Reference rows, fixed before any domain axiom. Queue edges are imports
+        only when the edition test passes.
+
+        Information set. The normative entry names XML Information Set
+        (Second Edition), 04 February 2004. The bibliography calls the status
+        a Working Group Note and links to the undated latest-version IRI.
+        Those words name this same document: the Second Edition of 4 February 2004.
+        gUFO-Infoset models XML Information Set (Second Edition), 4 February 2004.
+        The strings match. Not an alternative and not "use the latest version".
+        T5, same construct. This spine imports https://hiltonroscoe.com/ns/gufo/infoset#
+        and the information-items module that declares the items.
+        Information items stay in that namespace. This ontology does not redeclare them.
+        An information item is not an XML element.
+
+        XML Base. The normative entry names XML Base (Second Edition),
+        W3C Recommendation, 28 January 2009. gUFO-XML Base models
+        XML Base (Second Edition), 28 January 2009. The strings match.
+        T5, same construct. This spine imports https://hiltonroscoe.com/ns/gufo/xmlbase#
+        and the base-uri module that declares the quality and its bearers.
+        The base URI quality and its bearers stay in that namespace.
+        This ontology does not declare a URI class and does not assert a URI individual.
+        The URI owner https://hiltonroscoe.com/ns/gufo/uri# has no ontology.
+
+        XPath. Section 2.6 says an implementation uses either XPath 1.0
+        (16 November 1999) or XPath 2.0 (23 January 2007). When xpath-version
+        is absent, the version is implementation-defined. That alternative is
+        not equal to the single modeled edition XPath 1.0, W3C Recommendation
+        16 November 1999. T2. Citation in ontology/citations.ttl.
+        markup:alignsWith in ontology/alignment.ttl. Not an import of
+        https://hiltonroscoe.com/ns/gufo/xpath10#. Not an import of XPath 3.1.
+        Not a subclass of an XPath 1.0 expression.
+
+        XML. Section 3 defines XML as XML 1.0 (Fifth Edition, 26 November 2008)
+        and XML 1.1 (Second Edition, 16 August 2006). Support for XML 1.1 is
+        implementation-defined. T2. Not an import of https://hiltonroscoe.com/ns/gufo/xml#.
+        Not a subclass of xml1:Element. xml1:Element is not redeclared here.
+
+        Namespaces. The same section pairs Namespaces in XML 1.0 (Third Edition,
+        8 December 2009) with Namespaces in XML 1.1 (Second Edition, 16 August 2006).
+        T2. Not an import of https://hiltonroscoe.com/ns/gufo/xmlns#.
+
+        XDM, the function library, and serialization are cited at the 23 January 2007
+        editions. The shared owners are the 3.1 IRIs and have no repository for
+        those 2007 editions. T1, no repository, for the owner, and T2 for the edition.
+        Those IRIs are not imported. Node, item, sequence, and atomic-value classes
+        are not declared in this namespace.
+
+        XSLT 1.0 and XSLT 2.0 are citations. p:xslt binds a stylesheet on a port.
+        It is not a subclass of an XSLT template. No XSLT ontology is imported.
+    """@en .
+
+xproc:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

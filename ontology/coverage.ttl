@@ -1,0 +1,821 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xproc#coverage> a owl:Ontology ;
+    dc:title "XProc clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xproc:Coverage-title a cov:ClauseCoverage ;
+    cov:clauseNumber "title" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Front matter names the Recommendation of 11 May 2010. The language is xproc:XProcLanguage. This heading does not add a class." .
+
+xproc:Coverage-pin a cov:ClauseCoverage ;
+    cov:clauseNumber "pin" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Front matter names the Recommendation of 11 May 2010. The language is xproc:XProcLanguage. This heading does not add a class." .
+
+xproc:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Front matter names the Recommendation of 11 May 2010. The language is xproc:XProcLanguage. This heading does not add a class." .
+
+xproc:Coverage-status a cov:ClauseCoverage ;
+    cov:clauseNumber "status" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Front matter names the Recommendation of 11 May 2010. The language is xproc:XProcLanguage. This heading does not add a class." .
+
+xproc:Coverage-toc a cov:ClauseCoverage ;
+    cov:clauseNumber "toc" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Front matter names the Recommendation of 11 May 2010. The language is xproc:XProcLanguage. This heading does not add a class." .
+
+xproc:Coverage-appendices a cov:ClauseCoverage ;
+    cov:clauseNumber "appendices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Front matter names the Recommendation of 11 May 2010. The language is xproc:XProcLanguage. This heading does not add a class." .
+
+xproc:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:XProcLanguage .
+
+xproc:Coverage-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Step , xproc:StepRun .
+
+xproc:Coverage-2-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Port .
+
+xproc:Coverage-2-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Connection .
+
+xproc:Coverage-2-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Namespace fixup rewrites in-scope namespaces on an output document. The rewrite is a tree procedure. Namespace information items stay in the infoset owner and are not redeclared here." .
+
+xproc:Coverage-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:XPathExpression .
+
+xproc:Coverage-2-6-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:XPathContext .
+
+xproc:Coverage-2-6-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:XPathContext .
+
+xproc:Coverage-2-6-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:XPathContext .
+
+xproc:Coverage-2-6-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An XPath 2.0 processor is an alternative to XPath 1.0. When xpath-version is absent the version is implementation-defined, so https://hiltonroscoe.com/ns/gufo/xpath10# is not imported. https://hiltonroscoe.com/ns/gufo/xdm# is the 3.1 owner and has no repository for the 23 January 2007 data model. xproc:XPathExpression is not a subclass of an XPath 1.0 expression." .
+
+xproc:Coverage-2-6-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An XPath 2.0 processor is an alternative to XPath 1.0. When xpath-version is absent the version is implementation-defined, so https://hiltonroscoe.com/ns/gufo/xpath10# is not imported. https://hiltonroscoe.com/ns/gufo/xdm# is the 3.1 owner and has no repository for the 23 January 2007 data model. xproc:XPathExpression is not a subclass of an XPath 1.0 expression." .
+
+xproc:Coverage-2-7-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-7-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPath extension functions are procedures. The XPath edition is implementation-defined, so these functions are not classes of https://hiltonroscoe.com/ns/gufo/xpath10#." .
+
+xproc:Coverage-2-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "PSVI properties are schema assessments. No schema ontology is imported, and no infoset property is redeclared." .
+
+xproc:Coverage-2-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Option .
+
+xproc:Coverage-2-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-13-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.13.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-2-13-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.13.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Namespaces in XML 1.0 and Namespaces in XML 1.1 are both named. https://hiltonroscoe.com/ns/gufo/xmlns# is not imported." .
+
+xproc:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlbase:BaseUri , xproc:PipelineDocument .
+
+xproc:Coverage-3-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xml:id is the Recommendation of 9 September 2005, recorded in ontology/citations.ttl. No xml:id class is declared." .
+
+xproc:Coverage-3-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Connection .
+
+xproc:Coverage-3-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-3-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-3-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-3-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-3-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The syntax summary is a token grammar for the elements of a pipeline. The grammar is not an OWL class." .
+
+xproc:Coverage-3-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:PipelineDocument .
+
+xproc:Coverage-4-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-4-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compound or multi-container step is still a step: it contains a subpipeline. It is not a separate particular from xproc:Step." .
+
+xproc:Coverage-4-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-4-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compound or multi-container step is still a step: it contains a subpipeline. It is not a separate particular from xproc:Step." .
+
+xproc:Coverage-4-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-4-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compound or multi-container step is still a step: it contains a subpipeline. It is not a separate particular from xproc:Step." .
+
+xproc:Coverage-4-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compound or multi-container step is still a step: it contains a subpipeline. It is not a separate particular from xproc:Step." .
+
+xproc:Coverage-4-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compound or multi-container step is still a step: it contains a subpipeline. It is not a separate particular from xproc:Step." .
+
+xproc:Coverage-4-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-4-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-4-6-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compound or multi-container step is still a step: it contains a subpipeline. It is not a separate particular from xproc:Step." .
+
+xproc:Coverage-4-6-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compound or multi-container step is still a step: it contains a subpipeline. It is not a separate particular from xproc:Step." .
+
+xproc:Coverage-4-6-1-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-4-6-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-4-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Step .
+
+xproc:Coverage-4-8-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compound or multi-container step is still a step: it contains a subpipeline. It is not a separate particular from xproc:Step." .
+
+xproc:Coverage-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Port .
+
+xproc:Coverage-5-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-1-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-1-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Port .
+
+xproc:Coverage-5-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-7-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-7-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Option .
+
+xproc:Coverage-5-7-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-7-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-7-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:StepDeclaration .
+
+xproc:Coverage-5-8-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-8-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.8.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:Connection .
+
+xproc:Coverage-5-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-14 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-15 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.15" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-16 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.16" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-5-17 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.17" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element spells a port, an option, a connection, or a declaration. The element is not itself that class, and xml1:Element is not redeclared." .
+
+xproc:Coverage-6-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:StaticError .
+
+xproc:Coverage-6-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:DynamicError .
+
+xproc:Coverage-6-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:StepError .
+
+xproc:Coverage-7-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-10-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.10.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-10-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.10.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-10-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.10.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-10-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.10.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-10-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.10.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-10-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.10.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-7-1-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-14 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-15 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.15" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-16 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.16" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-17 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.17" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-18 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.18" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-19 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.19" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-20 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.20" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-21 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.21" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-22 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.22" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-23 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.23" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-24 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.24" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-25 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.25" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-26 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.26" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-27 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.27" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-28 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.28" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-29 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.29" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-30 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.30" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A required standard step is an atomic step of xproc:Step. Its procedure is an algorithm OWL 2 DL does not run. It is not an information item and not an XML element. The stylesheet case is xproc:XsltStep." .
+
+xproc:Coverage-7-1-31 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.31" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:XsltStep , xproc:StylesheetPort , xproc:StylesheetDocument .
+
+xproc:Coverage-7-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-2-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-2-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-2-9-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.9.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example illustrates a pipeline already covered by the pipeline document, the step, and the connection. It adds no further class." .
+
+xproc:Coverage-7-2-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optional step is not required of every processor. When a processor provides it, the step is still an atomic step of xproc:Step." .
+
+xproc:Coverage-7-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Serialization options name the 23 January 2007 serialization specification. https://hiltonroscoe.com/ns/gufo/serialization# is the 3.1 owner and has no repository for that edition, so it is not imported." .
+
+xproc:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "encoded" ;
+    cov:addressedBy xproc:XProcConformance .
+
+xproc:Coverage-A-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix lists implementation-defined or implementation-dependent features. The list is a registry. xproc:XProcConformance is the rule a processor meets." .
+
+xproc:Coverage-A-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix lists implementation-defined or implementation-dependent features. The list is a registry. xproc:XProcConformance is the rule a processor meets." .
+
+xproc:Coverage-A-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy infoset:InformationSet , xproc:carriesInformationSet .
+
+xproc:Coverage-B-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix B lists the normative references. Each referenced edition is an individual in ontology/citations.ttl. The list is not a second taxonomy of steps." .
+
+xproc:Coverage-B-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix B lists the normative references. Each referenced edition is an individual in ontology/citations.ttl. The list is not a second taxonomy of steps." .
+
+xproc:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The glossary defines words used by the recommendation. Those words name classes already introduced. The glossary is not a second taxonomy." .
+
+xproc:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix D is the RELAX NG grammar of the language. The grammar is a token syntax, not an OWL class." .
+
+xproc:Coverage-E-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "E.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E lists error codes. The codes are a registry. The situations are xproc:StaticError, xproc:DynamicError, and xproc:StepError." .
+
+xproc:Coverage-static-errors a cov:ClauseCoverage ;
+    cov:clauseNumber "static-errors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-E-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "E.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E lists error codes. The codes are a registry. The situations are xproc:StaticError, xproc:DynamicError, and xproc:StepError." .
+
+xproc:Coverage-dynamic-errors a cov:ClauseCoverage ;
+    cov:clauseNumber "dynamic-errors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-E-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "E.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E lists error codes. The codes are a registry. The situations are xproc:StaticError, xproc:DynamicError, and xproc:StepError." .
+
+xproc:Coverage-step-errors a cov:ClauseCoverage ;
+    cov:clauseNumber "step-errors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states a procedure or a registry of XProc 1.0. The pipeline document, the step declaration, and a run of a step stay three individuals. Ports, options, and connections stay xproc:Port, xproc:Option, and xproc:Connection. The section does not add another class." .
+
+xproc:Coverage-F a cov:ClauseCoverage ;
+    cov:clauseNumber "F" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is non-normative guidance. It does not add a class beside the pipeline document, the declaration, and a run of a step." .
+
+xproc:Coverage-G a cov:ClauseCoverage ;
+    cov:clauseNumber "G" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This appendix is non-normative guidance. It does not add a class beside the pipeline document, the declaration, and a run of a step." .
+
+xproc:Coverage-H a cov:ClauseCoverage ;
+    cov:clauseNumber "H" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Parallelism is a processor scheduling choice. It is not a second kind of step run." .
+
+xproc:Coverage-I-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "I.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The media type registration records application/xproc+xml. It is not a document class." .
+
+xproc:Coverage-I-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "I.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The media type registration records application/xproc+xml. It is not a document class." .

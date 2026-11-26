@@ -1,0 +1,145 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xproc#pipeline-cq> a owl:Ontology ;
+    dc:title "XProc competency questions"@en ;
+    rdfs:comment "Positive counts for the three individuals, the stylesheet port, and the option. Negatives are inconsistency probes or disjointness. No expected count of 0."@en .
+
+xproc:cq-three-individuals a cq:Question ;
+    cq:id "three-individuals" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xproc: <https://hiltonroscoe.com/ns/gufo/xproc#>
+        SELECT ?document ?declaration ?run WHERE {
+            ?document a xproc:PipelineDocument .
+            ?declaration a xproc:StepDeclaration .
+            ?run a xproc:StepRun .
+            FILTER (?document != ?declaration && ?document != ?run && ?declaration != ?run)
+        }
+        """ .
+
+xproc:cq-stylesheet-port a cq:Question ;
+    cq:id "stylesheet-on-port" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xproc: <https://hiltonroscoe.com/ns/gufo/xproc#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?binding WHERE {
+            ?step a xproc:XsltStep ;
+                xproc:hasPort ?port .
+            ?port a xproc:StylesheetPort .
+            ?binding a xproc:Connection ;
+                gufo:mediates ?port ;
+                gufo:mediates ?document .
+            ?document a xproc:StylesheetDocument .
+            FILTER (?port != ?document)
+        }
+        """ .
+
+xproc:cq-option-value a cq:Question ;
+    cq:id "option-inheres-in-step" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xproc: <https://hiltonroscoe.com/ns/gufo/xproc#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?option WHERE {
+            ?option a xproc:Option ;
+                gufo:inheresIn ?step ;
+                xproc:hasOptionValue ?value .
+            ?step a xproc:Step .
+        }
+        """ .
+
+xproc:cq-defines-language a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xproc: <https://hiltonroscoe.com/ns/gufo/xproc#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?language WHERE {
+            xproc:recommendation a markup:Recommendation ;
+                markup:defines ?language .
+            ?language a xproc:XProcLanguage .
+        }
+        """ .
+
+xproc:cq-infoset-on-port a cq:Question ;
+    cq:id "port-carries-infoset" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xproc: <https://hiltonroscoe.com/ns/gufo/xproc#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        SELECT ?set WHERE {
+            ?port a xproc:Port ;
+                xproc:carriesInformationSet ?set .
+            ?set a infoset:InformationSet .
+        }
+        """ .
+
+xproc:cq-base-uri a cq:Question ;
+    cq:id "pipeline-document-has-base-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xproc: <https://hiltonroscoe.com/ns/gufo/xproc#>
+        PREFIX xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?quality WHERE {
+            ?quality a xmlbase:BaseUri ;
+                gufo:inheresIn ?document .
+            ?document a xproc:PipelineDocument .
+        }
+        """ .
+
+xproc:cq-declaration-is-not-the-run a cq:Question ;
+    cq:id "declaration-is-not-the-run" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+        xproc:XsltStep a xproc:StepRun .
+        """ .
+
+xproc:cq-step-is-not-the-stylesheet a cq:Question ;
+    cq:id "step-is-not-the-stylesheet" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+        xproc:sampleXslt a xproc:StylesheetDocument .
+        """ .
+
+xproc:cq-connection-is-not-the-element a cq:Question ;
+    cq:id "connection-is-not-the-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+        @prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+        xproc:forbiddenConnection a xproc:Connection , xmlbase:XmlElement .
+        """ .
+
+xproc:cq-connection-disjoint-xmlbase-element a cq:Question ;
+    cq:id "connection-disjoint-xmlbase-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xproc:Connection ;
+    cq:right xmlbase:XmlElement .

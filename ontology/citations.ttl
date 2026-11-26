@@ -1,0 +1,210 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record. A reasoned spine does not import this module.
+# This module imports the citation vocabulary and markup only.
+# It does not import infoset, XML Base, XPath, XML, Namespaces, XDM,
+# the function library, serialization, or the XProc spine.
+# It declares no domain class, no infoset class, no URI class, and no xml1:Element.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XProc citation record"@en ;
+    rdfs:comment """
+        Edition strings for XProc Version 1.0, W3C Recommendation 11 May 2010.
+        Equal strings are the imports on the spine. Differing strings are not imports.
+        XPath is 1.0 or 2.0, and the choice is implementation-defined when xpath-version
+        is absent. XML 1.1 support is implementation-defined. XDM, the function library,
+        and serialization are the 23 January 2007 editions. Their shared owners are the
+        3.1 IRIs and have no repository for those 2007 editions.
+    """@en .
+
+xproc:citedInfoset a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set (Second Edition)"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "The bibliography says Working Group Note and links to the undated latest-version IRI. The title and the date name this Second Edition. The strings match, so the spine imports the infoset ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+xproc:citedXmlBase a markup:ReferencedPublication ;
+    rdfs:label "XML Base (Second Edition)"@en ;
+    cit:citedEdition "XML Base (Second Edition), 28 January 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    rdfs:comment "The strings match. The spine imports XML Base. No URI class is declared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+
+xproc:citedXPath a markup:ReferencedPublication ;
+    rdfs:label "XPath as used by XProc"@en ;
+    cit:citedEdition "XPath 1.0, W3C Recommendation 16 November 1999, or XPath 2.0, W3C Recommendation 23 January 2007. When xpath-version is absent the version is implementation-defined." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "The citation is an alternative. It is not equal to the single modeled edition. XPath 1.0 is not imported. XPath 3.1 is not imported. xproc:XPathExpression is not a subclass of an XPath 1.0 expression."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, W3C Recommendation 16 November 1999" .
+
+xproc:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML as used by XProc"@en ;
+    cit:citedEdition "XML 1.0 (Fifth Edition), 26 November 2008, or XML 1.1 (Second Edition), 16 August 2006. Support for XML 1.1 is implementation-defined." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Section 3 pairs the two editions. The Fifth Edition ontology is not imported. xproc:PipelineDocument is not a subclass of xml1:Document, and xml1:Element is not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+xproc:citedNamespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML as used by XProc"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009, or Namespaces in XML 1.1 (Second Edition), 16 August 2006." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The recommendation uses the name Namespaces in XML for both editions. The 1.0 ontology is not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+xproc:citedXslt a markup:ReferencedPublication ;
+    rdfs:label "XSLT as used by p:xslt"@en ;
+    cit:citedEdition "XSLT 1.0, 16 November 1999, or XSLT 2.0, 23 January 2007." ;
+    rdfs:comment "p:xslt applies either edition. No ontology of those editions is imported. The step binds a stylesheet document on a port. It is not a subclass of an XSLT template. XSLT 3.0 is not this citation."@en .
+
+xproc:citedXdm a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Data Model"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM), W3C Recommendation 23 January 2007." ;
+    rdfs:comment "The owner IRI https://hiltonroscoe.com/ns/gufo/xdm# is the 3.1 owner and has no repository for the 23 January 2007 edition. No modeledBy. No import. No node, item, or sequence class is declared here."@en .
+
+xproc:citedFunctions a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Functions and Operators"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Functions and Operators, W3C Recommendation 23 January 2007." ;
+    rdfs:comment "The owner IRI https://hiltonroscoe.com/ns/gufo/xpath-functions# has no repository for the 23 January 2007 edition. No modeledBy. No import."@en .
+
+xproc:citedSerialization a markup:ReferencedPublication ;
+    rdfs:label "XSLT 2.0 and XQuery 1.0 Serialization"@en ;
+    cit:citedEdition "XSLT 2.0 and XQuery 1.0 Serialization, W3C Recommendation 23 January 2007." ;
+    rdfs:comment "The owner IRI https://hiltonroscoe.com/ns/gufo/serialization# is the 3.1 owner and has no repository for the 23 January 2007 edition. No modeledBy. No import."@en .
+
+xproc:citedXQuery a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0"@en ;
+    cit:citedEdition "XQuery 1.0: An XML Query Language, W3C Recommendation 23 January 2007." ;
+    rdfs:comment "p:xquery uses this edition. XQuery 3.1 is not this citation and is not imported."@en .
+
+xproc:citedXsl a markup:ReferencedPublication ;
+    rdfs:label "Extensible Stylesheet Language (XSL) Version 1.1"@en ;
+    cit:citedEdition "Extensible Stylesheet Language (XSL) Version 1.1, W3C Recommendation 5 December 2006." .
+
+xproc:citedRequirements a markup:ReferencedPublication ;
+    rdfs:label "XProc requirements"@en ;
+    cit:citedEdition "XML Processing Model Requirements and Use Cases, W3C Working Draft 11 April 2006." ;
+    rdfs:comment "A working draft. Citation only. It is not a second XProc language."@en .
+
+xproc:citedRelaxNg a markup:ReferencedPublication ;
+    rdfs:label "RELAX NG"@en ;
+    cit:citedEdition "ISO/IEC 19757-2:2008, Document Schema Definition Language (DSDL) Part 2: Regular-grammar-based validation, RELAX NG." .
+
+xproc:citedRelaxNgCompact a markup:ReferencedPublication ;
+    rdfs:label "RELAX NG compact syntax"@en ;
+    cit:citedEdition "ISO/IEC 19757-2:2003/Amd 1:2006, RELAX NG compact syntax." .
+
+xproc:citedRelaxNgDtd a markup:ReferencedPublication ;
+    rdfs:label "RELAX NG DTD compatibility"@en ;
+    cit:citedEdition "RELAX NG DTD Compatibility. OASIS Committee Specification." .
+
+xproc:citedSchematron a markup:ReferencedPublication ;
+    rdfs:label "Schematron"@en ;
+    cit:citedEdition "ISO/IEC 19757-3:2006, Document Schema Definition Language (DSDL) Part 3: Rule-based validation, Schematron." .
+
+xproc:citedXsd1 a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures, Second Edition, W3C Recommendation 28 October 2004." ;
+    rdfs:comment "Not XSD 1.1. No schema ontology is imported, and no infoset property is redeclared."@en .
+
+xproc:citedXsd2 a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes, Second Edition, W3C Recommendation 28 October 2004." .
+
+xproc:citedXmlId a markup:ReferencedPublication ;
+    rdfs:label "xml:id"@en ;
+    cit:citedEdition "xml:id Version 1.0, W3C Recommendation 9 September 2005." .
+
+xproc:citedXInclude a markup:ReferencedPublication ;
+    rdfs:label "XInclude"@en ;
+    cit:citedEdition "XML Inclusions (XInclude) Version 1.0 (Second Edition), W3C Recommendation 15 November 2006." .
+
+xproc:citedXPointer a markup:ReferencedPublication ;
+    rdfs:label "XPointer Framework"@en ;
+    cit:citedEdition "XPointer Framework, W3C Recommendation 25 March 2003." .
+
+xproc:citedXPointerElement a markup:ReferencedPublication ;
+    rdfs:label "XPointer element() scheme"@en ;
+    cit:citedEdition "XPointer element() Scheme, W3C Recommendation 25 March 2003." .
+
+xproc:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels. Internet Engineering Task Force, 1997." .
+
+xproc:citedRfc2396 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2396"@en ;
+    cit:citedEdition "RFC 2396: Uniform Resource Identifiers (URI): Generic Syntax. Internet Engineering Task Force, 1998." .
+
+xproc:citedRfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986"@en ;
+    cit:citedEdition "RFC 3986: Uniform Resource Identifier (URI): General Syntax. Internet Engineering Task Force, January 2005." ;
+    rdfs:comment "The owner IRI https://hiltonroscoe.com/ns/gufo/uri# has no ontology. No modeledBy. No URI class and no URI individual in this ontology."@en .
+
+xproc:citedRfc3987 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987"@en ;
+    cit:citedEdition "RFC 3987: Internationalized Resource Identifiers (IRIs). Internet Engineering Task Force, 2005." .
+
+xproc:citedRfc1321 a markup:ReferencedPublication ;
+    rdfs:label "RFC 1321"@en ;
+    cit:citedEdition "RFC 1321: The MD5 Message-Digest Algorithm. Internet Engineering Task Force, 1992." .
+
+xproc:citedRfc1521 a markup:ReferencedPublication ;
+    rdfs:label "RFC 1521"@en ;
+    cit:citedEdition "RFC 1521: MIME (Multipurpose Internet Mail Extensions) Part One. Internet Engineering Task Force, September 1993." .
+
+xproc:citedRfc2616 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2616"@en ;
+    cit:citedEdition "RFC 2616: Hypertext Transfer Protocol -- HTTP/1.1. Internet Engineering Task Force, 1999." .
+
+xproc:citedRfc2617 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2617"@en ;
+    cit:citedEdition "RFC 2617: HTTP Authentication: Basic and Digest Access Authentication. Internet Engineering Task Force, 1999." .
+
+xproc:citedRfc3023 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3023"@en ;
+    cit:citedEdition "RFC 3023: XML Media Types. Internet Engineering Task Force, 2001." .
+
+xproc:citedRfc3548 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3548"@en ;
+    cit:citedEdition "RFC 3548: The Base16, Base32, and Base64 Data Encodings. Internet Engineering Task Force, 2003." .
+
+xproc:citedIana a markup:ReferencedPublication ;
+    rdfs:label "IANA MIME media types"@en ;
+    cit:citedEdition "IANA MIME Media Types. Internet Engineering Task Force." .
+
+xproc:citedTidy a markup:ReferencedPublication ;
+    rdfs:label "HTML Tidy"@en ;
+    cit:citedEdition "HTML Tidy Library Project. SourceForge project." .
+
+xproc:citedTagSoup a markup:ReferencedPublication ;
+    rdfs:label "TagSoup"@en ;
+    cit:citedEdition "TagSoup. John Cowan." .
+
+xproc:citedUuid a markup:ReferencedPublication ;
+    rdfs:label "ITU X.667"@en ;
+    cit:citedEdition "ITU X.667: Generation and registration of Universally Unique Identifiers (UUIDs). 2004." .
+
+xproc:citedSha1 a markup:ReferencedPublication ;
+    rdfs:label "FIPS 180-1"@en ;
+    cit:citedEdition "FIPS 180-1: Secure Hash Standard. 1995." .
+
+xproc:citedUnicodeTr a markup:ReferencedPublication ;
+    rdfs:label "Unicode technical reports"@en ;
+    cit:citedEdition "Unicode Technical Report #17: Character Encoding Model. The Unicode Consortium, 11 November 2008." .
+
+xproc:citedErrata a markup:Erratum ;
+    rdfs:label "XProc 1.0 errata"@en ;
+    cit:citedEdition "XProc 1.0 errata, published after the Recommendation of 11 May 2010." ;
+    markup:amends xproc:recommendation ;
+    rdfs:comment "Errata are not part of the pin. The pinned file is the Recommendation only. The errata do not add a second language and do not upgrade the ontology to XProc 3.0."@en .

@@ -1,0 +1,85 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xproc#citations-cq> a owl:Ontology ;
+    dc:title "XProc citation competency questions"@en ;
+    rdfs:comment "Edition strings. A match is a count of 1. A difference is a count of 1. No expected count of 0."@en .
+
+xproc:cq-infoset-edition a cq:Question ;
+    cq:id "infoset-edition-matches" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> .
+            <https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) = STR(?modeled))
+        }
+        """ .
+
+xproc:cq-xmlbase-edition a cq:Question ;
+    cq:id "xmlbase-edition-matches" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+            <https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) = STR(?modeled))
+        }
+        """ .
+
+xproc:cq-xpath-edition a cq:Question ;
+    cq:id "xpath-edition-differs" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+            <https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) != STR(?modeled))
+        }
+        """ .
+
+xproc:cq-xml-edition a cq:Question ;
+    cq:id "xml-edition-differs" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+            <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) != STR(?modeled))
+        }
+        """ .
+
+xproc:cq-xmlns-edition a cq:Question ;
+    cq:id "xmlns-edition-differs" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+            <https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition ?modeled .
+            FILTER (STR(?cited) != STR(?modeled))
+        }
+        """ .

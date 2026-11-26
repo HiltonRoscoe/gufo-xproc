@@ -1,0 +1,193 @@
+FILE references/REC-xproc-20100511.html
+SECTIONS
+spec.head		XProc: An XML Pipeline Language
+w3c-recommendation-11-may-2010	spec.head	W3C Recommendation 11 May 2010
+abstract	spec.head	Abstract
+status-of-this-document	spec.head	Status of this Document
+TableOfContents	spec.head	Table of Contents
+appendices	TableOfContents	  Appendices
+1-160-introduction	TableOfContents	  1&#160;Introduction
+ex2	TableOfContents	  2&#160;Pipeline Concepts
+impl-1	ex2	  2.1&#160;Steps
+p.subpipeline	impl-1	  2.1.1&#160;Step names
+def-name-ncname	ex2	  2.2&#160;Inputs and Outputs
+impl-5	def-name-ncname	  2.2.1&#160;External Documents
+impl-8	def-name-ncname	  2.2.2&#160;Non-XML Documents
+2-3-160-primary-inputs-and-outputs	ex2	  2.3&#160;Primary Inputs and Outputs
+dt-primary-output-port	ex2	  2.4&#160;Connections
+err.inline.S0001	dt-primary-output-port	  2.4.1&#160;Namespace Fixup on Outputs
+impl-9	ex2	  2.5&#160;Environment
+dt-standard-modifications	ex2	  2.6&#160;XPaths in XProc
+err.inline.D0023	dt-standard-modifications	  2.6.1&#160;XPath 1.0 processors
+2-6-1-1-160-processor-xpath-context	err.inline.D0023	  2.6.1.1&#160;Processor XPath Context
+err.inline.D0008	err.inline.D0023	  2.6.1.2&#160;Step XPath Context
+impl-11	dt-standard-modifications	  2.6.2&#160;XPath 2.0 processors
+2-6-2-1-160-processor-xpath-context	impl-11	  2.6.2.1&#160;Processor XPath Context
+impl-16	impl-11	  2.6.2.2&#160;Step XPath Context
+impl-18	ex2	  2.7&#160;XPath Extension Functions
+2-7-1-160-system-properties	impl-18	  2.7.1&#160;System Properties
+impl-19	impl-18	  2.7.2&#160;Step Available
+2-7-3-160-value-available	impl-18	  2.7.3&#160;Value Available
+err.inline.D0033	impl-18	  2.7.4&#160;Iteration Position
+2-7-5-160-iteration-size	impl-18	  2.7.5&#160;Iteration Size
+2-7-6-160-base-uri	impl-18	  2.7.6&#160;Base URI
+2-7-7-160-resolve-uri	impl-18	  2.7.7&#160;Resolve URI
+2-7-8-160-version-available	impl-18	  2.7.8&#160;Version Available
+2-7-9-160-xpath-version-available	impl-18	  2.7.9&#160;XPath Version Available
+2-7-10-160-other-xpath-extension-functions	impl-18	  2.7.10&#160;Other XPath Extension Functions
+impl-20	ex2	  2.8&#160;PSVIs in XProc
+impl-23	ex2	  2.9&#160;Variables
+dt-variable	ex2	  2.10&#160;Options
+impl-24	ex2	  2.11&#160;Parameters
+impl-25	ex2	  2.12&#160;Security Considerations
+impl-26	ex2	  2.13&#160;Versioning Considerations
+err.inline.S0062	impl-26	  2.13.1&#160;Backwards-compatible Mode
+err.inline.S0060	impl-26	  2.13.2&#160;Forwards-compatible Mode
+2-13-2-1-160-examples	err.inline.S0060	  2.13.2.1&#160;Examples
+3-160-syntax-overview	TableOfContents	  3&#160;Syntax Overview
+impl-27	3-160-syntax-overview	  3.1&#160;XProc Namespaces
+3-2-160-scoping-of-names	3-160-syntax-overview	  3.2&#160;Scoping of Names
+err.inline.S0004	3-160-syntax-overview	  3.3&#160;Base URIs and xml:base
+3-4-160-unique-identifiers	3-160-syntax-overview	  3.4&#160;Unique identifiers
+3-5-160-associating-documents-with-ports	3-160-syntax-overview	  3.5&#160;Associating Documents with Ports
+empty-xpath-context	3-160-syntax-overview	  3.6&#160;Documentation
+3-7-160-processor-annotations	3-160-syntax-overview	  3.7&#160;Processor annotations
+impl-28	3-160-syntax-overview	  3.8&#160;Extension attributes
+dt-extension-attribute	3-160-syntax-overview	  3.9&#160;Conditional Element Exclusion
+err.inline.S0061	3-160-syntax-overview	  3.10&#160;Syntax Summaries
+3-11-160-common-errors	3-160-syntax-overview	  3.11&#160;Common errors
+err.inline.C0023	TableOfContents	  4&#160;Steps
+4-1-160-p-pipeline	err.inline.C0023	  4.1&#160;p:pipeline
+4-1-1-160-example	4-1-160-p-pipeline	  4.1.1&#160;Example
+ex.p.pipeline	err.inline.C0023	  4.2&#160;p:for-each
+err.inline.S0006	ex.p.pipeline	  4.2.1&#160;XPath Context
+impl1	ex.p.pipeline	  4.2.2&#160;Example
+ex.p.for-each	err.inline.C0023	  4.3&#160;p:viewport
+err.inline.S0006.1	ex.p.for-each	  4.3.1&#160;XPath Context
+impl2	ex.p.for-each	  4.3.2&#160;Example
+ex.p.viewport	err.inline.C0023	  4.4&#160;p:choose
+err.inline.D0004	ex.p.viewport	  4.4.1&#160;p:xpath-context
+err.inline.D0005	ex.p.viewport	  4.4.2&#160;p:when
+4-4-3-160-p-otherwise	ex.p.viewport	  4.4.3&#160;p:otherwise
+4-4-4-160-example	ex.p.viewport	  4.4.4&#160;Example
+ex.p.choose	err.inline.C0023	  4.5&#160;p:group
+4-5-1-160-example	ex.p.choose	  4.5.1&#160;Example
+ex.p.group	err.inline.C0023	  4.6&#160;p:try
+p.catch	ex.p.group	  4.6.1&#160;The Error Vocabulary
+4-6-1-1-160-c-errors	p.catch	  4.6.1.1&#160;c:errors
+4-6-1-2-160-c-error	p.catch	  4.6.1.2&#160;c:error
+4-6-1-3-160-error-example	p.catch	  4.6.1.3&#160;Error Example
+4-6-2-160-example	ex.p.group	  4.6.2&#160;Example
+ex.p.trycatch	err.inline.C0023	  4.7&#160;Atomic Steps
+4-8-160-extension-steps	err.inline.C0023	  4.8&#160;Extension Steps
+err.inline.S0048	4-8-160-extension-steps	  4.8.1&#160;Syntactic Shortcut for Option Values
+err.inline.S0031	TableOfContents	  5&#160;Other pipeline elements
+5-1-160-p-input	err.inline.S0031	  5.1&#160;p:input
+5-1-1-160-document-inputs	5-1-160-p-input	  5.1.1&#160;Document Inputs
+err.inline.D0016	5-1-160-p-input	  5.1.2&#160;Parameter Inputs
+ex.parameter	err.inline.D0016	  5.1.2.1&#160;The c:param element
+err.inline.D0014	err.inline.D0016	  5.1.2.2&#160;The c:param-set element
+err.inline.D0014.1	err.inline.S0031	  5.2&#160;p:iteration-source
+5-3-160-p-viewport-source	err.inline.S0031	  5.3&#160;p:viewport-source
+err.inline.D0003.1	err.inline.S0031	  5.4&#160;p:output
+err.inline.S0029	err.inline.S0031	  5.5&#160;p:log
+err.inline.S0026	err.inline.S0031	  5.6&#160;p:serialization
+err.inline.S0039	err.inline.S0031	  5.7&#160;Variables, Options, and Parameters
+5-7-1-160-p-variable	err.inline.S0039	  5.7.1&#160;p:variable
+err.inline.D0026	err.inline.S0039	  5.7.2&#160;p:option
+err.inline.D0026.1	err.inline.S0039	  5.7.3&#160;p:with-option
+err.inline.D0026.2	err.inline.S0039	  5.7.4&#160;p:with-param
+err.inline.S0034	err.inline.S0039	  5.7.5&#160;Namespaces on variables, options, and parameters
+err.inline.D0013	err.inline.S0031	  5.8&#160;p:declare-step
+impl-37	err.inline.D0013	  5.8.1&#160;Declaring atomic steps
+impl-38	err.inline.D0013	  5.8.2&#160;Declaring pipelines
+err.inline.S0006.2	err.inline.S0031	  5.9&#160;p:library
+5-10-160-p-import	err.inline.S0031	  5.10&#160;p:import
+err.inline.S0053	err.inline.S0031	  5.11&#160;p:pipe
+err.inline.S0022	err.inline.S0031	  5.12&#160;p:inline
+err.inline.S0058	err.inline.S0031	  5.13&#160;p:document
+err.inline.D0011	err.inline.S0031	  5.14&#160;p:data
+impl-40	err.inline.S0031	  5.15&#160;p:empty
+5-16-160-p-documentation	err.inline.S0031	  5.16&#160;p:documentation
+5-17-160-p-pipeinfo	err.inline.S0031	  5.17&#160;p:pipeinfo
+6-160-errors	TableOfContents	  6&#160;Errors
+6-1-160-static-errors	6-160-errors	  6.1&#160;Static Errors
+dt-static-error	6-160-errors	  6.2&#160;Dynamic Errors
+dt-dynamic-error	6-160-errors	  6.3&#160;Step Errors
+7-160-standard-step-library	TableOfContents	  7&#160;Standard Step Library
+cv.result	7-160-standard-step-library	  7.1&#160;Required Steps
+7-1-1-160-p-add-attribute	cv.result	  7.1.1&#160;p:add-attribute
+err.inline.C0059	cv.result	  7.1.2&#160;p:add-xml-base
+err.inline.C0058	cv.result	  7.1.3&#160;p:compare
+err.inline.C0019	cv.result	  7.1.4&#160;p:count
+7-1-5-160-p-delete	cv.result	  7.1.5&#160;p:delete
+err.inline.C0062	cv.result	  7.1.6&#160;p:directory-list
+impl-43	cv.result	  7.1.7&#160;p:error
+err.inline.D0034.2	cv.result	  7.1.8&#160;p:escape-markup
+7-1-9-160-p-filter	cv.result	  7.1.9&#160;p:filter
+7-1-10-160-p-http-request	cv.result	  7.1.10&#160;p:http-request
+err.inline.C0040	7-1-10-160-p-http-request	  7.1.10.1&#160;Specifying a request
+err.inline.C0020	7-1-10-160-p-http-request	  7.1.10.2&#160;Request Entity body conversion
+err.inline.C0022	7-1-10-160-p-http-request	  7.1.10.3&#160;Managing the response
+c.response	7-1-10-160-p-http-request	  7.1.10.3.1&#160;Redirects
+7-1-10-3-2-160-cookies	7-1-10-160-p-http-request	  7.1.10.3.2&#160;Cookies
+impl-46	7-1-10-160-p-http-request	  7.1.10.4&#160;Converting Response Entity Bodies
+impl-47	7-1-10-160-p-http-request	  7.1.10.5&#160;HTTP Request Example
+7-1-11-160-p-identity	cv.result	  7.1.11&#160;p:identity
+7-1-12-160-p-insert	cv.result	  7.1.12&#160;p:insert
+err.inline.C0025	cv.result	  7.1.13&#160;p:label-elements
+err.inline.C0023.3	cv.result	  7.1.14&#160;p:load
+err.inline.C0027	cv.result	  7.1.15&#160;p:make-absolute-uris
+impl-48	cv.result	  7.1.16&#160;p:namespace-rename
+err.inline.C0014	cv.result	  7.1.17&#160;p:pack
+err.inline.D0034.4	cv.result	  7.1.18&#160;p:parameters
+impl-49	cv.result	  7.1.19&#160;p:rename
+err.inline.C0013	cv.result	  7.1.20&#160;p:replace
+err.inline.C0023.6	cv.result	  7.1.21&#160;p:set-attributes
+err.inline.C0023.7	cv.result	  7.1.22&#160;p:sink
+7-1-23-160-p-split-sequence	cv.result	  7.1.23&#160;p:split-sequence
+7-1-24-160-p-store	cv.result	  7.1.24&#160;p:store
+err.inline.C0050	cv.result	  7.1.25&#160;p:string-replace
+7-1-26-160-p-unescape-markup	cv.result	  7.1.26&#160;p:unescape-markup
+err.inline.C0010	cv.result	  7.1.27&#160;p:unwrap
+err.inline.C0023.8	cv.result	  7.1.28&#160;p:wrap
+err.inline.C0023.9	cv.result	  7.1.29&#160;p:wrap-sequence
+err.inline.D0034.7	cv.result	  7.1.30&#160;p:xinclude
+err.inline.C0029	cv.result	  7.1.31&#160;p:xslt
+err.inline.C0056	7-160-standard-step-library	  7.2&#160;Optional Steps
+7-2-1-160-p-exec	err.inline.C0056	  7.2.1&#160;p:exec
+err.inline.C0064	err.inline.C0056	  7.2.2&#160;p:hash
+err.inline.C0036	err.inline.C0056	  7.2.3&#160;p:uuid
+impl-56	err.inline.C0056	  7.2.4&#160;p:validate-with-relax-ng
+impl-57	err.inline.C0056	  7.2.5&#160;p:validate-with-schematron
+err.inline.C0054	err.inline.C0056	  7.2.6&#160;p:validate-with-xml-schema
+err.inline.C0055	err.inline.C0056	  7.2.7&#160;p:www-form-urldecode
+err.inline.C0061	err.inline.C0056	  7.2.8&#160;p:www-form-urlencode
+7-2-9-160-p-xquery	err.inline.C0056	  7.2.9&#160;p:xquery
+impl-64	7-2-9-160-p-xquery	  7.2.9.1&#160;Example
+ex.c.xquery	err.inline.C0056	  7.2.10&#160;p:xsl-formatter
+impl-67	7-160-standard-step-library	  7.3&#160;Serialization Options
+impl-70	spec.head	  A&#160;Conformance
+dt-implementation-defined	impl-70	  A.1&#160;Implementation-defined features
+a-2-160-implementation-dependent-features	impl-70	  A.2&#160;Implementation-dependent features
+a-3-160-infoset-conformance	impl-70	  A.3&#160;Infoset Conformance
+impl-71	spec.head	  B&#160;References
+b-1-160-normative-references	impl-71	  B.1&#160;Normative References
+bib.sha	impl-71	  B.2&#160;Informative References
+bib.crc	spec.head	  C&#160;Glossary
+d-160-pipeline-language-summary	spec.head	  D&#160;Pipeline Language Summary
+e-160-list-of-error-codes	spec.head	  E&#160;List of Error Codes
+e-1-160-static-errors	e-160-list-of-error-codes	  E.1&#160;Static Errors
+static-error-summary	e-1-160-static-errors	Static Errors
+err.S0063	e-160-list-of-error-codes	  E.2&#160;Dynamic Errors
+dynamic-error-summary	err.S0063	Dynamic Errors
+err.D0034	e-160-list-of-error-codes	  E.3&#160;Step Errors
+step-error-summary	err.D0034	Step Errors
+err.C0066	spec.head	  F&#160;Guidance on Namespace Fixup (Non-Normative)
+g-160-handling-circular-and-re-entrant-library-imports-non-normative	spec.head	  G&#160;Handling Circular and Re-entrant Library Imports (Non-Normative)
+dt-bag-merger	spec.head	  H&#160;Sequential steps, parallelism, and side-effects
+i-160-the-application-xproc-xml-media-type	spec.head	  I&#160;The  application/xproc+xml  media type
+i-1-160-registration-of-mime-media-type-application-xproc-xml	i-160-the-application-xproc-xml-media-type	  I.1&#160;Registration of MIME media type application/xproc+xml
+i-2-160-fragment-identifiers	i-160-the-application-xproc-xml-media-type	  I.2&#160;Fragment Identifiers
+PRODUCTIONS
+PROVISIONS

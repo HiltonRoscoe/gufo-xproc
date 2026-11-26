@@ -1,0 +1,266 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows are in the spine comment and in docs/clause-map.md.
+# This module imports the infoset and XML Base modules that declare the classes.
+# It does not import XPath 1.0, XPath 3.1, XML, Namespaces, XDM, or citation.
+# It does not declare an infoset class, a URI class, or xml1:Element.
+# Particular, then stereotype, for every class below.
+# XProcLanguage: abstract individual, then gufo:AbstractIndividualType.
+# PipelineDocument and StylesheetDocument: object, then gufo:SubKind, under xmlbase:XmlDocument.
+# Step and Port: object, then gufo:Kind, under gufo:FunctionalComplex.
+# StylesheetPort and XsltStep: object, then gufo:SubKind.
+# StepDeclaration: types, then gufo:Type. It categorizes Step. It is not a step.
+# Option: quality, then gufo:Kind, under gufo:Quality.
+# Connection: relator, then gufo:Kind, under gufo:Relator. It mediates two endurants.
+# StepRun: event, then gufo:EventType.
+# XPathExpression: abstract individual, then gufo:AbstractIndividualType.
+# XPathContext, StaticError, DynamicError, StepError: situation, then gufo:SituationType.
+# XProcConformance: abstract individual, then gufo:AbstractIndividualType.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#pipeline> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xproc#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri> ;
+    rdfs:label "XProc constructs"@en ;
+    rdfs:comment """
+        Phase 2. Three individuals stay distinct: the pipeline document,
+        the step declaration, and a run of the step.
+        A step has ports, options, and connections.
+        p:xslt binds a stylesheet document on a port.
+        That step is not a subclass of an XSLT template.
+        A run of a step is an event.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The language
+# ---------------------------------------------------------------------------
+
+xproc:XProcLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XProc language"@en ;
+    skos:definition "The rule-set of XProc 1.0: pipelines, steps, ports, options, and connections."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation is the publication. This class is the rule-set."@en .
+
+xproc:XProcConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "XProc conformance"@en ;
+    skos:definition "The rule a processor meets when it implements the required features of this recommendation."@en ;
+    cov:clauseNumber "A" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Optional steps and implementation-defined choices are not extra classes."@en .
+
+# ---------------------------------------------------------------------------
+# The pipeline document. Not the declaration. Not the run. Not an element.
+# ---------------------------------------------------------------------------
+
+xproc:PipelineDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlDocument ;
+    rdfs:label "pipeline document"@en ;
+    skos:definition "An XML document whose pipeline is written in XProc. XML Base assigns it a base URI. It is one of three distinct individuals, beside the step declaration and a run of a step."@en ;
+    cov:clauseNumber "4.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The bearer is xmlbase:XmlDocument because the XML Base edition matches and no owner axiom is false: a pipeline document is a document entity that carries a base URI. XML 1.0 and XML 1.1 are an implementation-defined pair, so this class is not a subclass of the Fifth Edition document class. It is not an information item. ontology/alignment.ttl states markup:alignsWith."@en .
+
+xproc:StylesheetDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlbase:XmlDocument ;
+    owl:disjointWith xproc:PipelineDocument ;
+    rdfs:label "stylesheet document"@en ;
+    skos:definition "A document bound to the stylesheet port of an XSLT step. The document is not the step and not an XSLT template."@en ;
+    cov:clauseNumber "7.1.31" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The stylesheet is the document on the port. XSLT 1.0 and XSLT 2.0 are citations. No template class is declared here."@en .
+
+xproc:containsStep a owl:ObjectProperty ;
+    rdfs:domain xproc:PipelineDocument ;
+    rdfs:range xproc:Step ;
+    rdfs:label "contains step"@en ;
+    skos:definition "Relates a pipeline document to a step written in it."@en ;
+    cov:clauseNumber "4.1" .
+
+# ---------------------------------------------------------------------------
+# The step, its declaration, and a run. Three different individuals.
+# ---------------------------------------------------------------------------
+
+xproc:Step a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xproc:PipelineDocument , xproc:StylesheetDocument ;
+    rdfs:label "step"@en ;
+    skos:definition "The basic computational unit of a pipeline. A step has ports, options, and connections. The declaration of its type is a different individual, and so is a run of the step."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex of ports. The element that spells a step is not this class, and this class is not a subclass of xml1:Element. The evaluation of a step is xproc:StepRun."@en .
+
+xproc:StepDeclaration a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes xproc:Step ;
+    owl:disjointWith xproc:PipelineDocument , xproc:Step , xproc:StylesheetDocument ;
+    rdfs:label "step declaration"@en ;
+    skos:definition "The type and signature of a step: the ports and options every step of that type has. A declaration is not a step and not a run."@en ;
+    cov:clauseNumber "5.8" ;
+    rdfs:comment "Particular: types. Stereotype: gufo:Type. Instances are step types, punned as classes that specialize xproc:Step. The declaration individual is not the pipeline document and not the run."@en .
+
+xproc:StepRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xproc:PipelineDocument , xproc:Step , xproc:StepDeclaration , xproc:StylesheetDocument ;
+    rdfs:label "step run"@en ;
+    skos:definition "A run of a step. The run is the evaluation. It is not the step, not the declaration, and not the pipeline document."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. A run of a step is an event. The processor that performs it is not this class."@en .
+
+xproc:hasPort a owl:ObjectProperty ;
+    rdfs:domain xproc:Step ;
+    rdfs:range xproc:Port ;
+    rdfs:label "has port"@en ;
+    skos:definition "Relates a step to one of its input or output ports."@en ;
+    cov:clauseNumber "2.2" .
+
+xproc:Port a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xproc:Step , xproc:PipelineDocument , xproc:StepDeclaration , xproc:StepRun ;
+    rdfs:label "port"@en ;
+    skos:definition "A named input or output of a step. Documents are associated with a port by a connection."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex. The port is not the connection and not the element that spells p:input or p:output."@en .
+
+xproc:portName a owl:DatatypeProperty ;
+    rdfs:domain xproc:Port ;
+    rdfs:range xsd:string ;
+    rdfs:label "port name"@en ;
+    skos:definition "The name of a port on its step."@en ;
+    cov:clauseNumber "2.2" .
+
+xproc:carriesInformationSet a owl:ObjectProperty ;
+    rdfs:domain xproc:Port ;
+    rdfs:range infoset:InformationSet ;
+    rdfs:label "carries information set"@en ;
+    skos:definition "Relates a port to the information set of a document on that port. The information set is the infoset owner's class."@en ;
+    cov:clauseNumber "A.3" ;
+    rdfs:comment "No infoset class is redeclared. The range is infoset:InformationSet."@en .
+
+xproc:StylesheetPort a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xproc:Port ;
+    rdfs:label "stylesheet port"@en ;
+    skos:definition "The port on which an XSLT step receives its stylesheet document."@en ;
+    cov:clauseNumber "7.1.31" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The stylesheet is bound here. The port is not an XSLT template."@en .
+
+# ---------------------------------------------------------------------------
+# Options are qualities. Connections are relators.
+# ---------------------------------------------------------------------------
+
+xproc:Option a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xproc:Step
+    ] ;
+    owl:disjointWith xproc:Step , xproc:Port , xproc:PipelineDocument , xproc:Connection ;
+    rdfs:label "option"@en ;
+    skos:definition "A named option value borne by a step."@en ;
+    cov:clauseNumber "2.10" ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The value uses xproc:hasOptionValue, a subproperty of gufo:hasQualityValue. The option is not the step."@en .
+
+xproc:hasOptionValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain xproc:Option ;
+    rdfs:range xsd:string ;
+    rdfs:label "has option value"@en ;
+    skos:definition "Relates an option quality to its literal value."@en ;
+    cov:clauseNumber "2.10" .
+
+xproc:optionName a owl:DatatypeProperty ;
+    rdfs:domain xproc:Option ;
+    rdfs:range xsd:string ;
+    rdfs:label "option name"@en ;
+    skos:definition "The name of an option."@en ;
+    cov:clauseNumber "2.10" .
+
+xproc:Connection a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:mediates ;
+        owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+        owl:onClass gufo:Endurant
+    ] ;
+    owl:disjointWith xproc:Port , xproc:Step , xproc:PipelineDocument , xproc:StepRun ,
+                    xmlbase:XmlElement ;
+    rdfs:label "connection"@en ;
+    skos:definition "A connection associates a port with a data source. It mediates those two endurants. It is not the element that spells the binding."@en ;
+    cov:clauseNumber "2.4" ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. The two mediated endurants are the port and the source document. The relator is not xmlbase:XmlElement. xml1:Element is not named here: the XML edition is not imported, and naming that class would declare it."@en .
+
+# ---------------------------------------------------------------------------
+# p:xslt. Stylesheet on a port. Not an XSLT template.
+# ---------------------------------------------------------------------------
+
+xproc:XsltStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xproc:hasPort ;
+        owl:someValuesFrom xproc:StylesheetPort
+    ] ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "XSLT step"@en ;
+    skos:definition "The p:xslt step type. An instance applies a stylesheet document received on the stylesheet port. The step is not an XSLT template."@en ;
+    cov:clauseNumber "7.1.31" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration, the punned declaration of this type. No owner axiom of an XSLT template applies, because the stylesheet is a document on a port and the step may use XSLT 1.0 or XSLT 2.0. This class is not a subclass of a template."@en .
+
+# ---------------------------------------------------------------------------
+# XPath. Not a subclass of the XPath 1.0 expression class.
+# ---------------------------------------------------------------------------
+
+xproc:XPathExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xproc:Step , xproc:StepRun , xproc:Connection , xproc:PipelineDocument ;
+    rdfs:label "XPath expression"@en ;
+    skos:definition "An expression an XProc processor evaluates. The processor may use XPath 1.0 or XPath 2.0."@en ;
+    cov:clauseNumber "2.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The edition test failed, so this class is not a subclass of the XPath 1.0 expression class. ontology/alignment.ttl states markup:alignsWith. XPath 3.1 is not imported."@en .
+
+xproc:XPathContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith xproc:XPathExpression , xproc:StepRun ;
+    rdfs:label "XPath context"@en ;
+    skos:definition "The situation in which an XProc processor evaluates one XPath expression, including the document used as the context node."@en ;
+    cov:clauseNumber "2.6.1" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The context is not the expression and not the run of a step. It is not a subclass of the XPath 1.0 evaluation context, because an XPath 2.0 processor is allowed."@en .
+
+# ---------------------------------------------------------------------------
+# Errors are situations.
+# ---------------------------------------------------------------------------
+
+xproc:StaticError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "static error"@en ;
+    skos:definition "A situation in which a pipeline is rejected before evaluation."@en ;
+    cov:clauseNumber "6.1" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The code list is a registry. One code is not its own class."@en .
+
+xproc:DynamicError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    owl:disjointWith xproc:StaticError ;
+    rdfs:label "dynamic error"@en ;
+    skos:definition "A situation in which evaluation of a pipeline fails."@en ;
+    cov:clauseNumber "6.2" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+xproc:StepError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    owl:disjointWith xproc:StaticError , xproc:DynamicError ;
+    rdfs:label "step error"@en ;
+    skos:definition "A situation in which one step reports a failure of its own processing."@en ;
+    cov:clauseNumber "6.3" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. A step error is not the run, though the run is when it is raised."@en .
