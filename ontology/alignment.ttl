@@ -1,0 +1,28 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that uses markup:alignsWith.
+# It does not import XML, Namespaces, XPath 1.0, or XPath 3.1.
+# It does not redeclare markup:alignsWith.
+# XsltStep is not aligned to an XSLT template and is not a subclass of xml1:Element.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xproc#pipeline> ;
+    dc:title "XProc alignment"@en ;
+    rdfs:comment """
+        Same idea, different class, where the edition test failed or the
+        owner axiom is false. A pipeline document is not an information item
+        and not a Fifth Edition document. An XProc expression is not an
+        XPath 1.0 expression, because an XPath 2.0 processor is allowed.
+    """@en .
+
+xproc:PipelineDocument markup:alignsWith infoset:DocumentInformationItem ,
+                                   <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+
+xproc:XPathExpression markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xpath10#Expression> .
+
+xproc:XPathContext markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext> .

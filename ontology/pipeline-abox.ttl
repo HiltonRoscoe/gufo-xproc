@@ -1,0 +1,68 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xproc#pipeline-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xproc#pipeline> ;
+    dc:title "XProc examples"@en ;
+    rdfs:comment """
+        Three distinct individuals: one pipeline document, the p:xslt declaration
+        (one of the required standard step declarations), and one run of a step.
+        The step instance has a stylesheet port, an option, and a connection to a
+        stylesheet document. The run is an event. No URI individual is asserted.
+        xmlbase:BaseUri stays the quality. No xml1:Element individual is asserted.
+    """@en .
+
+xproc:recommendation a markup:Recommendation ;
+    rdfs:label "XProc Version 1.0, 11 May 2010"@en ;
+    markup:defines xproc:xprocLanguage .
+
+xproc:xprocLanguage a xproc:XProcLanguage .
+
+# The declaration. Punned with the class xproc:XsltStep. Not the run.
+# The class assertion is also in ontology/pipeline.ttl.
+
+xproc:samplePipeline a xproc:PipelineDocument ;
+    rdfs:label "sample pipeline document"@en ;
+    xproc:containsStep xproc:sampleXslt .
+
+xproc:sampleBase a xmlbase:BaseUri ;
+    gufo:inheresIn xproc:samplePipeline ;
+    rdfs:label "base URI of the sample pipeline document"@en .
+
+xproc:sampleXslt a xproc:XsltStep ;
+    rdfs:label "sample p:xslt step"@en ;
+    xproc:hasPort xproc:sampleStylesheetPort ;
+    gufo:participatedIn xproc:sampleRun .
+
+xproc:sampleStylesheetPort a xproc:StylesheetPort ;
+    xproc:portName "stylesheet" ;
+    xproc:carriesInformationSet xproc:sampleStylesheetInfoset ;
+    rdfs:label "stylesheet port"@en .
+
+xproc:sampleStylesheetInfoset a infoset:InformationSet ;
+    rdfs:label "information set on the stylesheet port"@en .
+
+xproc:sampleStylesheet a xproc:StylesheetDocument ;
+    rdfs:label "stylesheet document on the port"@en .
+
+xproc:sampleStylesheetBinding a xproc:Connection ;
+    gufo:mediates xproc:sampleStylesheetPort , xproc:sampleStylesheet ;
+    rdfs:label "binding of the stylesheet document to the stylesheet port"@en .
+
+xproc:sampleTemplateName a xproc:Option ;
+    gufo:inheresIn xproc:sampleXslt ;
+    xproc:optionName "template-name" ;
+    xproc:hasOptionValue "main" ;
+    rdfs:label "template-name option of the sample step"@en .
+
+xproc:sampleRun a xproc:StepRun ;
+    rdfs:label "run of the sample p:xslt step"@en .
+
+xproc:sampleExpression a xproc:XPathExpression ;
+    rdfs:label "sample XPath expression"@en .

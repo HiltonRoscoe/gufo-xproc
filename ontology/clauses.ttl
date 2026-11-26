@@ -1,0 +1,1143 @@
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xproc#clauses> a owl:Ontology ;
+    dc:title "XProc clause manifest"@en ;
+    rdfs:comment "Leaf enumeration of XProc Version 1.0, W3C Recommendation 11 May 2010. Numbers follow the recommendation. Not part of the reasoned ontology. Not XProc 3.0."@en .
+
+xproc:Clause-title a cov:Clause ;
+    cov:clauseNumber "title" ;
+    cov:clauseTitle "XProc: An XML Pipeline Language" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-pin a cov:Clause ;
+    cov:clauseNumber "pin" ;
+    cov:clauseTitle "W3C Recommendation 11 May 2010" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-status a cov:Clause ;
+    cov:clauseNumber "status" ;
+    cov:clauseTitle "Status of this Document" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-toc a cov:Clause ;
+    cov:clauseNumber "toc" ;
+    cov:clauseTitle "Table of Contents" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-appendices a cov:Clause ;
+    cov:clauseNumber "appendices" ;
+    cov:clauseTitle "Appendices" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Pipeline Concepts" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Steps" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-1-1 a cov:Clause ;
+    cov:clauseNumber "2.1.1" ;
+    cov:clauseTitle "Step names" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Inputs and Outputs" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-2-1 a cov:Clause ;
+    cov:clauseNumber "2.2.1" ;
+    cov:clauseTitle "External Documents" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2.2" ;
+    cov:clauseTitle "Non-XML Documents" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-3 a cov:Clause ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Primary Inputs and Outputs" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-4 a cov:Clause ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Connections" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-4-1 a cov:Clause ;
+    cov:clauseNumber "2.4.1" ;
+    cov:clauseTitle "Namespace Fixup on Outputs" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-5 a cov:Clause ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "Environment" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-6 a cov:Clause ;
+    cov:clauseNumber "2.6" ;
+    cov:clauseTitle "XPaths in XProc" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-6-1 a cov:Clause ;
+    cov:clauseNumber "2.6.1" ;
+    cov:clauseTitle "XPath 1.0 processors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-6-1-1 a cov:Clause ;
+    cov:clauseNumber "2.6.1.1" ;
+    cov:clauseTitle "Processor XPath Context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-6-1-2 a cov:Clause ;
+    cov:clauseNumber "2.6.1.2" ;
+    cov:clauseTitle "Step XPath Context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-6-2 a cov:Clause ;
+    cov:clauseNumber "2.6.2" ;
+    cov:clauseTitle "XPath 2.0 processors" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-6-2-1 a cov:Clause ;
+    cov:clauseNumber "2.6.2.1" ;
+    cov:clauseTitle "Processor XPath Context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-6-2-2 a cov:Clause ;
+    cov:clauseNumber "2.6.2.2" ;
+    cov:clauseTitle "Step XPath Context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7 a cov:Clause ;
+    cov:clauseNumber "2.7" ;
+    cov:clauseTitle "XPath Extension Functions" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-1 a cov:Clause ;
+    cov:clauseNumber "2.7.1" ;
+    cov:clauseTitle "System Properties" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-2 a cov:Clause ;
+    cov:clauseNumber "2.7.2" ;
+    cov:clauseTitle "Step Available" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-3 a cov:Clause ;
+    cov:clauseNumber "2.7.3" ;
+    cov:clauseTitle "Value Available" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-4 a cov:Clause ;
+    cov:clauseNumber "2.7.4" ;
+    cov:clauseTitle "Iteration Position" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-5 a cov:Clause ;
+    cov:clauseNumber "2.7.5" ;
+    cov:clauseTitle "Iteration Size" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-6 a cov:Clause ;
+    cov:clauseNumber "2.7.6" ;
+    cov:clauseTitle "Base URI" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-7 a cov:Clause ;
+    cov:clauseNumber "2.7.7" ;
+    cov:clauseTitle "Resolve URI" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-8 a cov:Clause ;
+    cov:clauseNumber "2.7.8" ;
+    cov:clauseTitle "Version Available" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-9 a cov:Clause ;
+    cov:clauseNumber "2.7.9" ;
+    cov:clauseTitle "XPath Version Available" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-7-10 a cov:Clause ;
+    cov:clauseNumber "2.7.10" ;
+    cov:clauseTitle "Other XPath Extension Functions" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-8 a cov:Clause ;
+    cov:clauseNumber "2.8" ;
+    cov:clauseTitle "PSVIs in XProc" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-9 a cov:Clause ;
+    cov:clauseNumber "2.9" ;
+    cov:clauseTitle "Variables" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-10 a cov:Clause ;
+    cov:clauseNumber "2.10" ;
+    cov:clauseTitle "Options" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-11 a cov:Clause ;
+    cov:clauseNumber "2.11" ;
+    cov:clauseTitle "Parameters" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-12 a cov:Clause ;
+    cov:clauseNumber "2.12" ;
+    cov:clauseTitle "Security Considerations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-13 a cov:Clause ;
+    cov:clauseNumber "2.13" ;
+    cov:clauseTitle "Versioning Considerations" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-13-1 a cov:Clause ;
+    cov:clauseNumber "2.13.1" ;
+    cov:clauseTitle "Backwards-compatible Mode" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-13-2 a cov:Clause ;
+    cov:clauseNumber "2.13.2" ;
+    cov:clauseTitle "Forwards-compatible Mode" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-2-13-2-1 a cov:Clause ;
+    cov:clauseNumber "2.13.2.1" ;
+    cov:clauseTitle "Examples" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Syntax Overview" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "XProc Namespaces" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Scoping of Names" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Base URIs and xml:base" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-4 a cov:Clause ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Unique identifiers" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-5 a cov:Clause ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "Associating Documents with Ports" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-6 a cov:Clause ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "Documentation" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-7 a cov:Clause ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseTitle "Processor annotations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-8 a cov:Clause ;
+    cov:clauseNumber "3.8" ;
+    cov:clauseTitle "Extension attributes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-9 a cov:Clause ;
+    cov:clauseNumber "3.9" ;
+    cov:clauseTitle "Conditional Element Exclusion" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-10 a cov:Clause ;
+    cov:clauseNumber "3.10" ;
+    cov:clauseTitle "Syntax Summaries" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-3-11 a cov:Clause ;
+    cov:clauseNumber "3.11" ;
+    cov:clauseTitle "Common errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Steps" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-1 a cov:Clause ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "p:pipeline" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-1-1 a cov:Clause ;
+    cov:clauseNumber "4.1.1" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-2 a cov:Clause ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "p:for-each" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-2-1 a cov:Clause ;
+    cov:clauseNumber "4.2.1" ;
+    cov:clauseTitle "XPath Context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-2-2 a cov:Clause ;
+    cov:clauseNumber "4.2.2" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-3 a cov:Clause ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "p:viewport" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-3-1 a cov:Clause ;
+    cov:clauseNumber "4.3.1" ;
+    cov:clauseTitle "XPath Context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-3-2 a cov:Clause ;
+    cov:clauseNumber "4.3.2" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "p:choose" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-4-1 a cov:Clause ;
+    cov:clauseNumber "4.4.1" ;
+    cov:clauseTitle "p:xpath-context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-4-2 a cov:Clause ;
+    cov:clauseNumber "4.4.2" ;
+    cov:clauseTitle "p:when" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-4-3 a cov:Clause ;
+    cov:clauseNumber "4.4.3" ;
+    cov:clauseTitle "p:otherwise" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4.4" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-5 a cov:Clause ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "p:group" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-5-1 a cov:Clause ;
+    cov:clauseNumber "4.5.1" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-6 a cov:Clause ;
+    cov:clauseNumber "4.6" ;
+    cov:clauseTitle "p:try" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-6-1 a cov:Clause ;
+    cov:clauseNumber "4.6.1" ;
+    cov:clauseTitle "The Error Vocabulary" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-6-1-1 a cov:Clause ;
+    cov:clauseNumber "4.6.1.1" ;
+    cov:clauseTitle "c:errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-6-1-2 a cov:Clause ;
+    cov:clauseNumber "4.6.1.2" ;
+    cov:clauseTitle "c:error" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-6-1-3 a cov:Clause ;
+    cov:clauseNumber "4.6.1.3" ;
+    cov:clauseTitle "Error Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-6-2 a cov:Clause ;
+    cov:clauseNumber "4.6.2" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-7 a cov:Clause ;
+    cov:clauseNumber "4.7" ;
+    cov:clauseTitle "Atomic Steps" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-8 a cov:Clause ;
+    cov:clauseNumber "4.8" ;
+    cov:clauseTitle "Extension Steps" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-4-8-1 a cov:Clause ;
+    cov:clauseNumber "4.8.1" ;
+    cov:clauseTitle "Syntactic Shortcut for Option Values" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Other pipeline elements" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-1 a cov:Clause ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "p:input" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-1-1 a cov:Clause ;
+    cov:clauseNumber "5.1.1" ;
+    cov:clauseTitle "Document Inputs" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-1-2 a cov:Clause ;
+    cov:clauseNumber "5.1.2" ;
+    cov:clauseTitle "Parameter Inputs" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-1-2-1 a cov:Clause ;
+    cov:clauseNumber "5.1.2.1" ;
+    cov:clauseTitle "The c:param element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-1-2-2 a cov:Clause ;
+    cov:clauseNumber "5.1.2.2" ;
+    cov:clauseTitle "The c:param-set element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-2 a cov:Clause ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "p:iteration-source" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-3 a cov:Clause ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "p:viewport-source" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-4 a cov:Clause ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "p:output" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-5 a cov:Clause ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "p:log" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-6 a cov:Clause ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "p:serialization" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-7 a cov:Clause ;
+    cov:clauseNumber "5.7" ;
+    cov:clauseTitle "Variables, Options, and Parameters" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-7-1 a cov:Clause ;
+    cov:clauseNumber "5.7.1" ;
+    cov:clauseTitle "p:variable" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-7-2 a cov:Clause ;
+    cov:clauseNumber "5.7.2" ;
+    cov:clauseTitle "p:option" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-7-3 a cov:Clause ;
+    cov:clauseNumber "5.7.3" ;
+    cov:clauseTitle "p:with-option" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-7-4 a cov:Clause ;
+    cov:clauseNumber "5.7.4" ;
+    cov:clauseTitle "p:with-param" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-7-5 a cov:Clause ;
+    cov:clauseNumber "5.7.5" ;
+    cov:clauseTitle "Namespaces on variables, options, and parameters" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-8 a cov:Clause ;
+    cov:clauseNumber "5.8" ;
+    cov:clauseTitle "p:declare-step" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-8-1 a cov:Clause ;
+    cov:clauseNumber "5.8.1" ;
+    cov:clauseTitle "Declaring atomic steps" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-8-2 a cov:Clause ;
+    cov:clauseNumber "5.8.2" ;
+    cov:clauseTitle "Declaring pipelines" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-9 a cov:Clause ;
+    cov:clauseNumber "5.9" ;
+    cov:clauseTitle "p:library" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-10 a cov:Clause ;
+    cov:clauseNumber "5.10" ;
+    cov:clauseTitle "p:import" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-11 a cov:Clause ;
+    cov:clauseNumber "5.11" ;
+    cov:clauseTitle "p:pipe" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-12 a cov:Clause ;
+    cov:clauseNumber "5.12" ;
+    cov:clauseTitle "p:inline" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-13 a cov:Clause ;
+    cov:clauseNumber "5.13" ;
+    cov:clauseTitle "p:document" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-14 a cov:Clause ;
+    cov:clauseNumber "5.14" ;
+    cov:clauseTitle "p:data" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-15 a cov:Clause ;
+    cov:clauseNumber "5.15" ;
+    cov:clauseTitle "p:empty" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-16 a cov:Clause ;
+    cov:clauseNumber "5.16" ;
+    cov:clauseTitle "p:documentation" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-5-17 a cov:Clause ;
+    cov:clauseNumber "5.17" ;
+    cov:clauseTitle "p:pipeinfo" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Errors" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-6-1 a cov:Clause ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "Static Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-6-2 a cov:Clause ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "Dynamic Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-6-3 a cov:Clause ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseTitle "Step Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Standard Step Library" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1 a cov:Clause ;
+    cov:clauseNumber "7.1" ;
+    cov:clauseTitle "Required Steps" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-1 a cov:Clause ;
+    cov:clauseNumber "7.1.1" ;
+    cov:clauseTitle "p:add-attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-2 a cov:Clause ;
+    cov:clauseNumber "7.1.2" ;
+    cov:clauseTitle "p:add-xml-base" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-3 a cov:Clause ;
+    cov:clauseNumber "7.1.3" ;
+    cov:clauseTitle "p:compare" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-4 a cov:Clause ;
+    cov:clauseNumber "7.1.4" ;
+    cov:clauseTitle "p:count" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-5 a cov:Clause ;
+    cov:clauseNumber "7.1.5" ;
+    cov:clauseTitle "p:delete" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-6 a cov:Clause ;
+    cov:clauseNumber "7.1.6" ;
+    cov:clauseTitle "p:directory-list" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-7 a cov:Clause ;
+    cov:clauseNumber "7.1.7" ;
+    cov:clauseTitle "p:error" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-8 a cov:Clause ;
+    cov:clauseNumber "7.1.8" ;
+    cov:clauseTitle "p:escape-markup" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-9 a cov:Clause ;
+    cov:clauseNumber "7.1.9" ;
+    cov:clauseTitle "p:filter" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-10 a cov:Clause ;
+    cov:clauseNumber "7.1.10" ;
+    cov:clauseTitle "p:http-request" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-10-1 a cov:Clause ;
+    cov:clauseNumber "7.1.10.1" ;
+    cov:clauseTitle "Specifying a request" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-10-2 a cov:Clause ;
+    cov:clauseNumber "7.1.10.2" ;
+    cov:clauseTitle "Request Entity body conversion" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-10-3 a cov:Clause ;
+    cov:clauseNumber "7.1.10.3" ;
+    cov:clauseTitle "Managing the response" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-10-3-1 a cov:Clause ;
+    cov:clauseNumber "7.1.10.3.1" ;
+    cov:clauseTitle "Redirects" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-10-3-2 a cov:Clause ;
+    cov:clauseNumber "7.1.10.3.2" ;
+    cov:clauseTitle "Cookies" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-10-4 a cov:Clause ;
+    cov:clauseNumber "7.1.10.4" ;
+    cov:clauseTitle "Converting Response Entity Bodies" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-10-5 a cov:Clause ;
+    cov:clauseNumber "7.1.10.5" ;
+    cov:clauseTitle "HTTP Request Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-11 a cov:Clause ;
+    cov:clauseNumber "7.1.11" ;
+    cov:clauseTitle "p:identity" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-12 a cov:Clause ;
+    cov:clauseNumber "7.1.12" ;
+    cov:clauseTitle "p:insert" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-13 a cov:Clause ;
+    cov:clauseNumber "7.1.13" ;
+    cov:clauseTitle "p:label-elements" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-14 a cov:Clause ;
+    cov:clauseNumber "7.1.14" ;
+    cov:clauseTitle "p:load" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-15 a cov:Clause ;
+    cov:clauseNumber "7.1.15" ;
+    cov:clauseTitle "p:make-absolute-uris" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-16 a cov:Clause ;
+    cov:clauseNumber "7.1.16" ;
+    cov:clauseTitle "p:namespace-rename" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-17 a cov:Clause ;
+    cov:clauseNumber "7.1.17" ;
+    cov:clauseTitle "p:pack" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-18 a cov:Clause ;
+    cov:clauseNumber "7.1.18" ;
+    cov:clauseTitle "p:parameters" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-19 a cov:Clause ;
+    cov:clauseNumber "7.1.19" ;
+    cov:clauseTitle "p:rename" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-20 a cov:Clause ;
+    cov:clauseNumber "7.1.20" ;
+    cov:clauseTitle "p:replace" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-21 a cov:Clause ;
+    cov:clauseNumber "7.1.21" ;
+    cov:clauseTitle "p:set-attributes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-22 a cov:Clause ;
+    cov:clauseNumber "7.1.22" ;
+    cov:clauseTitle "p:sink" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-23 a cov:Clause ;
+    cov:clauseNumber "7.1.23" ;
+    cov:clauseTitle "p:split-sequence" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-24 a cov:Clause ;
+    cov:clauseNumber "7.1.24" ;
+    cov:clauseTitle "p:store" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-25 a cov:Clause ;
+    cov:clauseNumber "7.1.25" ;
+    cov:clauseTitle "p:string-replace" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-26 a cov:Clause ;
+    cov:clauseNumber "7.1.26" ;
+    cov:clauseTitle "p:unescape-markup" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-27 a cov:Clause ;
+    cov:clauseNumber "7.1.27" ;
+    cov:clauseTitle "p:unwrap" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-28 a cov:Clause ;
+    cov:clauseNumber "7.1.28" ;
+    cov:clauseTitle "p:wrap" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-29 a cov:Clause ;
+    cov:clauseNumber "7.1.29" ;
+    cov:clauseTitle "p:wrap-sequence" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-30 a cov:Clause ;
+    cov:clauseNumber "7.1.30" ;
+    cov:clauseTitle "p:xinclude" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-1-31 a cov:Clause ;
+    cov:clauseNumber "7.1.31" ;
+    cov:clauseTitle "p:xslt" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2 a cov:Clause ;
+    cov:clauseNumber "7.2" ;
+    cov:clauseTitle "Optional Steps" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-1 a cov:Clause ;
+    cov:clauseNumber "7.2.1" ;
+    cov:clauseTitle "p:exec" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-2 a cov:Clause ;
+    cov:clauseNumber "7.2.2" ;
+    cov:clauseTitle "p:hash" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-3 a cov:Clause ;
+    cov:clauseNumber "7.2.3" ;
+    cov:clauseTitle "p:uuid" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-4 a cov:Clause ;
+    cov:clauseNumber "7.2.4" ;
+    cov:clauseTitle "p:validate-with-relax-ng" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-5 a cov:Clause ;
+    cov:clauseNumber "7.2.5" ;
+    cov:clauseTitle "p:validate-with-schematron" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-6 a cov:Clause ;
+    cov:clauseNumber "7.2.6" ;
+    cov:clauseTitle "p:validate-with-xml-schema" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-7 a cov:Clause ;
+    cov:clauseNumber "7.2.7" ;
+    cov:clauseTitle "p:www-form-urldecode" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-8 a cov:Clause ;
+    cov:clauseNumber "7.2.8" ;
+    cov:clauseTitle "p:www-form-urlencode" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-9 a cov:Clause ;
+    cov:clauseNumber "7.2.9" ;
+    cov:clauseTitle "p:xquery" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-9-1 a cov:Clause ;
+    cov:clauseNumber "7.2.9.1" ;
+    cov:clauseTitle "Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-2-10 a cov:Clause ;
+    cov:clauseNumber "7.2.10" ;
+    cov:clauseTitle "p:xsl-formatter" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-7-3 a cov:Clause ;
+    cov:clauseNumber "7.3" ;
+    cov:clauseTitle "Serialization Options" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-A-1 a cov:Clause ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Implementation-defined features" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-A-2 a cov:Clause ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Implementation-dependent features" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-A-3 a cov:Clause ;
+    cov:clauseNumber "A.3" ;
+    cov:clauseTitle "Infoset Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-B-1 a cov:Clause ;
+    cov:clauseNumber "B.1" ;
+    cov:clauseTitle "Normative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-B-2 a cov:Clause ;
+    cov:clauseNumber "B.2" ;
+    cov:clauseTitle "Informative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Glossary" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Pipeline Language Summary" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "List of Error Codes" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-E-1 a cov:Clause ;
+    cov:clauseNumber "E.1" ;
+    cov:clauseTitle "Static Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-static-errors a cov:Clause ;
+    cov:clauseNumber "static-errors" ;
+    cov:clauseTitle "Static Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-E-2 a cov:Clause ;
+    cov:clauseNumber "E.2" ;
+    cov:clauseTitle "Dynamic Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-dynamic-errors a cov:Clause ;
+    cov:clauseNumber "dynamic-errors" ;
+    cov:clauseTitle "Dynamic Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-E-3 a cov:Clause ;
+    cov:clauseNumber "E.3" ;
+    cov:clauseTitle "Step Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-step-errors a cov:Clause ;
+    cov:clauseNumber "step-errors" ;
+    cov:clauseTitle "Step Errors" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-F a cov:Clause ;
+    cov:clauseNumber "F" ;
+    cov:clauseTitle "Guidance on Namespace Fixup (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-G a cov:Clause ;
+    cov:clauseNumber "G" ;
+    cov:clauseTitle "Handling Circular and Re-entrant Library Imports (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-H a cov:Clause ;
+    cov:clauseNumber "H" ;
+    cov:clauseTitle "Sequential steps, parallelism, and side-effects" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-I a cov:Clause ;
+    cov:clauseNumber "I" ;
+    cov:clauseTitle "The application/xproc+xml media type" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-I-1 a cov:Clause ;
+    cov:clauseNumber "I.1" ;
+    cov:clauseTitle "Registration of MIME media type application/xproc+xml" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xproc:Clause-I-2 a cov:Clause ;
+    cov:clauseNumber "I.2" ;
+    cov:clauseTitle "Fragment Identifiers" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
