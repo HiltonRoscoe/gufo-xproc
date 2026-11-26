@@ -23,7 +23,20 @@ xproc:cq-three-individuals a cq:Question ;
             ?document a xproc:PipelineDocument .
             ?declaration a xproc:StepDeclaration .
             ?run a xproc:StepRun .
+            FILTER (?declaration = xproc:XsltStep)
             FILTER (?document != ?declaration && ?document != ?run && ?declaration != ?run)
+        }
+        """ .
+
+xproc:cq-required-steps a cq:Question ;
+    cq:id "required-steps-are-declarations" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 31 ;
+    cq:sparql """
+        PREFIX xproc: <https://hiltonroscoe.com/ns/gufo/xproc#>
+        SELECT ?step WHERE {
+            ?step a xproc:StepDeclaration .
         }
         """ .
 
@@ -107,6 +120,15 @@ xproc:cq-base-uri a cq:Question ;
                 gufo:inheresIn ?document .
             ?document a xproc:PipelineDocument .
         }
+        """ .
+
+xproc:cq-steps-are-distinct-types a cq:Question ;
+    cq:id "standard-steps-are-distinct" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+        xproc:forbiddenTwoTypes a xproc:AddAttributeStep , xproc:XsltStep .
         """ .
 
 xproc:cq-declaration-is-not-the-run a cq:Question ;

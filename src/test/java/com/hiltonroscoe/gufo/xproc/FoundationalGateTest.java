@@ -99,10 +99,17 @@ class FoundationalGateTest {
                     "sibling ontology is required and was not found: " + required);
         }
 
+        String lock = Files.readString(ROOT.resolve("ci/upstream.lock"), StandardCharsets.UTF_8);
+        assertTrue(lock.contains("gufo-infoset=79df01ee3c2f90f9bda295dac64bb0a4145d7ff6"), lock);
+        assertTrue(lock.contains("gufo-xmlbase=01ead489206f6b923d4df7862adb85e6eabaf094"), lock);
+
         String spine = Files.readString(ROOT.resolve("ontology/foundational.ttl"), StandardCharsets.UTF_8);
         for (String forbidden : List.of(
                 "https://hiltonroscoe.com/ns/gufo/xpath10#",
+                "https://hiltonroscoe.com/ns/gufo/xpath10#data-model",
                 "https://hiltonroscoe.com/ns/gufo/xpath31#",
+                "https://hiltonroscoe.com/ns/gufo/xslt#",
+                "https://hiltonroscoe.com/ns/gufo/xslt30#",
                 "https://hiltonroscoe.com/ns/gufo/xml#",
                 "https://hiltonroscoe.com/ns/gufo/xmlns#",
                 "https://hiltonroscoe.com/ns/gufo/xdm#",

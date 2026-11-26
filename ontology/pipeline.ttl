@@ -17,7 +17,9 @@
 # XProcLanguage: abstract individual, then gufo:AbstractIndividualType.
 # PipelineDocument and StylesheetDocument: object, then gufo:SubKind, under xmlbase:XmlDocument.
 # Step and Port: object, then gufo:Kind, under gufo:FunctionalComplex.
-# StylesheetPort and XsltStep: object, then gufo:SubKind.
+# StylesheetPort: object, then gufo:SubKind.
+# Each required standard step, p:add-attribute through p:xslt: object, then gufo:SubKind,
+# and an instance of StepDeclaration. XsltStep is the p:xslt declaration.
 # StepDeclaration: types, then gufo:Type. It categorizes Step. It is not a step.
 # Option: quality, then gufo:Kind, under gufo:Quality.
 # Connection: relator, then gufo:Kind, under gufo:Relator. It mediates two endurants.
@@ -35,8 +37,11 @@
         Phase 2. Three individuals stay distinct: the pipeline document,
         the step declaration, and a run of the step.
         A step has ports, options, and connections.
+        Each required standard step in section 7.1, from p:add-attribute
+        through p:xslt, is a step declaration. p:xslt is one of them.
         p:xslt binds a stylesheet document on a port.
         That step is not a subclass of an XSLT template.
+        No XSLT template class is imported.
         A run of a step is an event.
     """@en .
 
@@ -202,6 +207,252 @@ xproc:Connection a owl:Class , gufo:Kind ;
     rdfs:comment "Particular: relator. Stereotype: gufo:Kind. The two mediated endurants are the port and the source document. The relator is not xmlbase:XmlElement. xml1:Element is not named here: the XML edition is not imported, and naming that class would declare it."@en .
 
 # ---------------------------------------------------------------------------
+# Required standard steps, section 7.1, p:add-attribute through p:xslt.
+# Each one is a step declaration. p:xslt remains one of them, below.
+# None of them is an XSLT template. No XSLT template class is imported.
+# ---------------------------------------------------------------------------
+
+xproc:AddAttributeStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "add-attribute step"@en ;
+    skos:definition "The p:add-attribute step type. An instance puts one attribute on elements chosen by a match pattern."@en ;
+    cov:clauseNumber "7.1.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:AddXmlBaseStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "add-xml-base step"@en ;
+    skos:definition "The p:add-xml-base step type. An instance writes an xml:base attribute onto elements chosen by a match pattern."@en ;
+    cov:clauseNumber "7.1.2" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element. xmlbase:BaseUri stays the quality. This class is not a base-URI quality and not a URI class. xml1:Element stays undeclared."@en .
+
+xproc:CompareStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "compare step"@en ;
+    skos:definition "The p:compare step type. An instance compares two documents."@en ;
+    cov:clauseNumber "7.1.3" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:CountStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "count step"@en ;
+    skos:definition "The p:count step type. An instance counts the documents in a sequence."@en ;
+    cov:clauseNumber "7.1.4" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:DeleteStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "delete step"@en ;
+    skos:definition "The p:delete step type. An instance removes nodes chosen by a match pattern."@en ;
+    cov:clauseNumber "7.1.5" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:DirectoryListStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "directory-list step"@en ;
+    skos:definition "The p:directory-list step type. An instance lists the entries of a directory."@en ;
+    cov:clauseNumber "7.1.6" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:ErrorStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument , xproc:StepError ;
+    rdfs:label "error step"@en ;
+    skos:definition "The p:error step type. An instance is a step whose evaluation raises a step error. The step is not that error situation."@en ;
+    cov:clauseNumber "7.1.7" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element. xproc:StepError is the situation. This class is the step."@en .
+
+xproc:EscapeMarkupStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "escape-markup step"@en ;
+    skos:definition "The p:escape-markup step type. An instance turns markup into escaped text."@en ;
+    cov:clauseNumber "7.1.8" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:FilterStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "filter step"@en ;
+    skos:definition "The p:filter step type. An instance keeps nodes chosen by a match pattern."@en ;
+    cov:clauseNumber "7.1.9" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:HttpRequestStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "HTTP request step"@en ;
+    skos:definition "The p:http-request step type. An instance sends one HTTP request and receives the response."@en ;
+    cov:clauseNumber "7.1.10" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element. Request, response, and protocol subsections stay recorded as algorithms. This class is the step declaration."@en .
+
+xproc:IdentityStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "identity step"@en ;
+    skos:definition "The p:identity step type. An instance copies its source documents to its result."@en ;
+    cov:clauseNumber "7.1.11" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:InsertStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "insert step"@en ;
+    skos:definition "The p:insert step type. An instance places a document at a position chosen by a match pattern."@en ;
+    cov:clauseNumber "7.1.12" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:LabelElementsStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "label-elements step"@en ;
+    skos:definition "The p:label-elements step type. An instance writes a label attribute onto elements."@en ;
+    cov:clauseNumber "7.1.13" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:LoadStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "load step"@en ;
+    skos:definition "The p:load step type. An instance reads a document from an address."@en ;
+    cov:clauseNumber "7.1.14" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element. No URI class is declared. xml1:Element stays undeclared."@en .
+
+xproc:MakeAbsoluteUrisStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "make-absolute-uris step"@en ;
+    skos:definition "The p:make-absolute-uris step type. An instance resolves relative references against a base."@en ;
+    cov:clauseNumber "7.1.15" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element. xmlbase:BaseUri stays the quality. No URI class is declared. xml1:Element stays undeclared."@en .
+
+xproc:NamespaceRenameStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "namespace-rename step"@en ;
+    skos:definition "The p:namespace-rename step type. An instance changes namespace names on elements or attributes."@en ;
+    cov:clauseNumber "7.1.16" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:PackStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "pack step"@en ;
+    skos:definition "The p:pack step type. An instance pairs documents from two sequences."@en ;
+    cov:clauseNumber "7.1.17" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:ParametersStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "parameters step"@en ;
+    skos:definition "The p:parameters step type. An instance collects a set of parameters."@en ;
+    cov:clauseNumber "7.1.18" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:RenameStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "rename step"@en ;
+    skos:definition "The p:rename step type. An instance changes the name of an element, an attribute, or a processing instruction."@en ;
+    cov:clauseNumber "7.1.19" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:ReplaceStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "replace step"@en ;
+    skos:definition "The p:replace step type. An instance substitutes nodes chosen by a match pattern."@en ;
+    cov:clauseNumber "7.1.20" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:SetAttributesStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "set-attributes step"@en ;
+    skos:definition "The p:set-attributes step type. An instance sets attributes on elements chosen by a match pattern."@en ;
+    cov:clauseNumber "7.1.21" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:SinkStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "sink step"@en ;
+    skos:definition "The p:sink step type. An instance discards the documents it receives."@en ;
+    cov:clauseNumber "7.1.22" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:SplitSequenceStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "split-sequence step"@en ;
+    skos:definition "The p:split-sequence step type. An instance divides a sequence where a test matches."@en ;
+    cov:clauseNumber "7.1.23" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:StoreStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "store step"@en ;
+    skos:definition "The p:store step type. An instance writes a document to an address."@en ;
+    cov:clauseNumber "7.1.24" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element. No URI class is declared. xml1:Element stays undeclared."@en .
+
+xproc:StringReplaceStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "string-replace step"@en ;
+    skos:definition "The p:string-replace step type. An instance replaces text chosen by a pattern."@en ;
+    cov:clauseNumber "7.1.25" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:UnescapeMarkupStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "unescape-markup step"@en ;
+    skos:definition "The p:unescape-markup step type. An instance turns escaped text back into markup."@en ;
+    cov:clauseNumber "7.1.26" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:UnwrapStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "unwrap step"@en ;
+    skos:definition "The p:unwrap step type. An instance replaces a matched element with its children."@en ;
+    cov:clauseNumber "7.1.27" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:WrapStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "wrap step"@en ;
+    skos:definition "The p:wrap step type. An instance wraps matched nodes in one new element."@en ;
+    cov:clauseNumber "7.1.28" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:WrapSequenceStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "wrap-sequence step"@en ;
+    skos:definition "The p:wrap-sequence step type. An instance wraps a sequence of documents in one document."@en ;
+    cov:clauseNumber "7.1.29" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element."@en .
+
+xproc:XIncludeStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
+    rdfs:subClassOf xproc:Step ;
+    owl:disjointWith xproc:StylesheetDocument , xproc:StepRun , xproc:PipelineDocument ;
+    rdfs:label "XInclude step"@en ;
+    skos:definition "The p:xinclude step type. An instance applies XInclude to its source documents."@en ;
+    cov:clauseNumber "7.1.30" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration. The pipeline document, this declaration, and a run of the step are three individuals. The run is an event. This class is not an information item and not an XML element. The XInclude recommendation stays a citation. This class is not an inclusion element. No XInclude ontology is imported."@en .
+
+# ---------------------------------------------------------------------------
 # p:xslt. Stylesheet on a port. Not an XSLT template.
 # ---------------------------------------------------------------------------
 
@@ -216,7 +467,44 @@ xproc:XsltStep a owl:Class , gufo:SubKind , xproc:StepDeclaration ;
     rdfs:label "XSLT step"@en ;
     skos:definition "The p:xslt step type. An instance applies a stylesheet document received on the stylesheet port. The step is not an XSLT template."@en ;
     cov:clauseNumber "7.1.31" ;
-    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration, the punned declaration of this type. No owner axiom of an XSLT template applies, because the stylesheet is a document on a port and the step may use XSLT 1.0 or XSLT 2.0. This class is not a subclass of a template."@en .
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xproc:StepDeclaration, the punned declaration of this type. Each required step in section 7.1, from p:add-attribute through p:xslt, is a step declaration. This class is the p:xslt declaration. No owner axiom of an XSLT template applies, because the stylesheet is a document on a port and the step may use XSLT 1.0 or XSLT 2.0. This class is not a subclass of a template. No XSLT template class is imported."@en .
+
+
+# A step has one of these types. The declarations stay distinct from each other.
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xproc:AddAttributeStep
+        xproc:AddXmlBaseStep
+        xproc:CompareStep
+        xproc:CountStep
+        xproc:DeleteStep
+        xproc:DirectoryListStep
+        xproc:ErrorStep
+        xproc:EscapeMarkupStep
+        xproc:FilterStep
+        xproc:HttpRequestStep
+        xproc:IdentityStep
+        xproc:InsertStep
+        xproc:LabelElementsStep
+        xproc:LoadStep
+        xproc:MakeAbsoluteUrisStep
+        xproc:NamespaceRenameStep
+        xproc:PackStep
+        xproc:ParametersStep
+        xproc:RenameStep
+        xproc:ReplaceStep
+        xproc:SetAttributesStep
+        xproc:SinkStep
+        xproc:SplitSequenceStep
+        xproc:StoreStep
+        xproc:StringReplaceStep
+        xproc:UnescapeMarkupStep
+        xproc:UnwrapStep
+        xproc:WrapStep
+        xproc:WrapSequenceStep
+        xproc:XIncludeStep
+        xproc:XsltStep
+    ) .
 
 # ---------------------------------------------------------------------------
 # XPath. Not a subclass of the XPath 1.0 expression class.

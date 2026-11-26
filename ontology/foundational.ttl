@@ -25,25 +25,27 @@
         Reference rows, fixed before any domain axiom. Queue edges are imports
         only when the edition test passes.
 
-        Information set. The normative entry names XML Information Set
-        (Second Edition), 04 February 2004. The bibliography calls the status
-        a Working Group Note and links to the undated latest-version IRI.
-        Those words name this same document: the Second Edition of 4 February 2004.
-        gUFO-Infoset models XML Information Set (Second Edition), 4 February 2004.
-        The strings match. Not an alternative and not "use the latest version".
-        T5, same construct. This spine imports https://hiltonroscoe.com/ns/gufo/infoset#
-        and the information-items module that declares the items.
+        Information set. Appendix B.1 names XML Information Set
+        (Second Edition), 4 February 2004. The undated address
+        https://www.w3.org/TR/xml-infoset/ is the link beside that dated entry,
+        not a different edition. gUFO-Infoset main
+        79df01ee3c2f90f9bda295dac64bb0a4145d7ff6 models
+        XML Information Set (Second Edition), 4 February 2004.
+        The strings match. T5, same construct. This spine imports
+        https://hiltonroscoe.com/ns/gufo/infoset# and the information-items
+        module that declares the items. The import stays.
         Information items stay in that namespace. This ontology does not redeclare them.
         An information item is not an XML element.
 
         XML Base. The normative entry names XML Base (Second Edition),
-        W3C Recommendation, 28 January 2009. gUFO-XML Base models
+        W3C Recommendation, 28 January 2009. gUFO-XML Base main
+        01ead489206f6b923d4df7862adb85e6eabaf094 models
         XML Base (Second Edition), 28 January 2009. The strings match.
         T5, same construct. This spine imports https://hiltonroscoe.com/ns/gufo/xmlbase#
         and the base-uri module that declares the quality and its bearers.
-        The base URI quality and its bearers stay in that namespace.
-        This ontology does not declare a URI class and does not assert a URI individual.
-        The URI owner https://hiltonroscoe.com/ns/gufo/uri# has no ontology.
+        xmlbase:BaseUri stays the quality. This ontology does not declare
+        a second URI class and does not declare a second base-URI quality.
+        xml1:Element stays undeclared.
 
         XPath. Section 2.6 says an implementation uses either XPath 1.0
         (16 November 1999) or XPath 2.0 (23 January 2007). When xpath-version
@@ -69,8 +71,10 @@
         Those IRIs are not imported. Node, item, sequence, and atomic-value classes
         are not declared in this namespace.
 
-        XSLT 1.0 and XSLT 2.0 are citations. p:xslt binds a stylesheet on a port.
-        It is not a subclass of an XSLT template. No XSLT ontology is imported.
+        XSLT 1.0 and XSLT 2.0 are citations. Each required standard step in
+        section 7.1, from p:add-attribute through p:xslt, is a step declaration.
+        p:xslt is one of them. It binds a stylesheet on a port.
+        It is not a subclass of an XSLT template. No XSLT template class is imported.
     """@en .
 
 xproc:specQuote a owl:AnnotationProperty ;

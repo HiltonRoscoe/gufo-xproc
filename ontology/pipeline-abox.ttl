@@ -11,10 +11,11 @@
     owl:imports <https://hiltonroscoe.com/ns/gufo/xproc#pipeline> ;
     dc:title "XProc examples"@en ;
     rdfs:comment """
-        Three distinct individuals: one pipeline document, the p:xslt declaration,
-        and one run of a step. The step instance has a stylesheet port, an option,
-        and a connection to a stylesheet document. No URI individual is asserted.
-        No xml1:Element individual is asserted.
+        Three distinct individuals: one pipeline document, the p:xslt declaration
+        (one of the required standard step declarations), and one run of a step.
+        The step instance has a stylesheet port, an option, and a connection to a
+        stylesheet document. The run is an event. No URI individual is asserted.
+        xmlbase:BaseUri stays the quality. No xml1:Element individual is asserted.
     """@en .
 
 xproc:recommendation a markup:Recommendation ;

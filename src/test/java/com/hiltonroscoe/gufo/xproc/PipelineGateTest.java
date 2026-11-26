@@ -40,7 +40,10 @@ class PipelineGateTest {
             String text = Files.readString(file, StandardCharsets.UTF_8);
             for (String iri : List.of(
                     "https://hiltonroscoe.com/ns/gufo/xpath10#",
+                    "https://hiltonroscoe.com/ns/gufo/xpath10#data-model",
                     "https://hiltonroscoe.com/ns/gufo/xpath31#",
+                    "https://hiltonroscoe.com/ns/gufo/xslt#",
+                    "https://hiltonroscoe.com/ns/gufo/xslt30#",
                     "https://hiltonroscoe.com/ns/gufo/xml#",
                     "https://hiltonroscoe.com/ns/gufo/xmlns#",
                     "https://hiltonroscoe.com/ns/gufo/xdm#",

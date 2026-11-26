@@ -27,7 +27,7 @@ xproc:citedInfoset a markup:ReferencedPublication ;
     rdfs:label "XML Information Set (Second Edition)"@en ;
     cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
-    rdfs:comment "The bibliography says Working Group Note and links to the undated latest-version IRI. The title and the date name this Second Edition. The strings match, so the spine imports the infoset ontology."@en .
+    rdfs:comment "Appendix B.1 names XML Information Set (Second Edition), 4 February 2004. The undated address https://www.w3.org/TR/xml-infoset/ is the link beside that dated entry, not a different edition. The strings match. The spine imports the infoset ontology. The import stays."@en .
 
 <https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
 
@@ -35,7 +35,7 @@ xproc:citedXmlBase a markup:ReferencedPublication ;
     rdfs:label "XML Base (Second Edition)"@en ;
     cit:citedEdition "XML Base (Second Edition), 28 January 2009" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
-    rdfs:comment "The strings match. The spine imports XML Base. No URI class is declared."@en .
+    rdfs:comment "The strings match. The spine imports XML Base at gufo-xmlbase main 01ead489206f6b923d4df7862adb85e6eabaf094. xmlbase:BaseUri stays the quality. No second URI class and no second base-URI quality are declared. xml1:Element stays undeclared."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
 
@@ -149,7 +149,7 @@ xproc:citedRfc2396 a markup:ReferencedPublication ;
 xproc:citedRfc3986 a markup:ReferencedPublication ;
     rdfs:label "RFC 3986"@en ;
     cit:citedEdition "RFC 3986: Uniform Resource Identifier (URI): General Syntax. Internet Engineering Task Force, January 2005." ;
-    rdfs:comment "The owner IRI https://hiltonroscoe.com/ns/gufo/uri# has no ontology. No modeledBy. No URI class and no URI individual in this ontology."@en .
+    rdfs:comment "https://hiltonroscoe.com/ns/gufo/uri# owns the URI individual. This ontology does not import it, does not declare a URI class, does not declare a second base-URI quality, and does not assert a URI individual. xmlbase:BaseUri stays the quality. xml1:Element stays undeclared."@en .
 
 xproc:citedRfc3987 a markup:ReferencedPublication ;
     rdfs:label "RFC 3987"@en ;
