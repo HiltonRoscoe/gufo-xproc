@@ -1,0 +1,35 @@
+machine TryAbandon_flag /* Concrete flag for TryAbandon. */
+
+refines TryAbandon
+
+sees TryAbandonCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  outputAbandoned /* Records that the initial output was discarded. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_outputAbandoned outputAbandoned∈BOOL /* The flag is Boolean. */
+  @glue phase=abandoned⇔outputAbandoned=TRUE /* Gluing invariant. Abandonment is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ running
+  @init_outputAbandoned outputAbandoned ≔ FALSE
+  end
+
+  event abandon /* Same guards as the abstract abandon. The flag records the discarded output. */
+  refines abandon
+  any err
+  where
+  @grd_phase phase=running
+  @grd_err_type err∈BOOL
+  @grd_err err=TRUE
+  then
+  @act_phase phase ≔ abandoned
+  @act_outputAbandoned outputAbandoned ≔ TRUE
+  end
+
+end

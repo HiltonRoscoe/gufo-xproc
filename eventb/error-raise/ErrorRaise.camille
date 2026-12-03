@@ -1,0 +1,24 @@
+machine ErrorRaise /* p:error brings about a step error. The situation stays StepError, disjoint from DynamicError and from the run. */
+
+sees ErrorRaiseCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ running
+  end
+
+  event raise /* The error step reports a failure of its own processing. Nothing is delivered on result. */
+  where
+  @grd_phase phase=running
+  then
+  @act_phase phase ≔ raised
+  end
+
+end

@@ -1,0 +1,13 @@
+context TryAbandonCtx /* Shallow context. Abandoning a subpipeline is not delivery and not pipeline failure. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  running
+  abandoned
+
+axioms
+  @phases partition(Phase,{running},{abandoned}) /* During the initial subpipeline, and after its output has been discarded. */
+
+end

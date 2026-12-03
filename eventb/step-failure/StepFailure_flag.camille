@@ -1,0 +1,35 @@
+machine StepFailure_flag /* Concrete flag for StepFailure. */
+
+refines StepFailure
+
+sees StepFailureCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  pipelineFailed /* Records that the pipeline failed. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_pipelineFailed pipelineFailed∈BOOL /* The flag is Boolean. */
+  @glue phase=failed⇔pipelineFailed=TRUE /* Gluing invariant. Pipeline failure is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ running
+  @init_pipelineFailed pipelineFailed ≔ FALSE
+  end
+
+  event fail /* Same guards as the abstract fail. The flag records the failed pipeline. */
+  refines fail
+  any insideTry
+  where
+  @grd_phase phase=running
+  @grd_insideTry_type insideTry∈BOOL
+  @grd_insideTry insideTry=FALSE
+  then
+  @act_phase phase ≔ failed
+  @act_pipelineFailed pipelineFailed ≔ TRUE
+  end
+
+end

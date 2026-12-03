@@ -1,0 +1,98 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-document-load> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc document-load Event-B coverage"@en ;
+    rdfs:comment "p:document and p:data yield an information set."@en .
+
+xproc:EventB-load-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.13" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DocumentLoadCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pending before, loaded after. Phase is machine state. The connection is not the document."@en ;
+    rdfs:label "document-load phase"@en .
+
+xproc:EventB-load-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.13" ;
+    ebcov:status "context" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "DocumentLoadCtx.buc" ;
+    ebcov:rodinElement "InformationSet" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: the loaded value is an information set. The URI of the resource is not a carrier of this closure."@en ;
+    rdfs:label "document-load information set"@en .
+
+xproc:EventB-load a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.13" ;
+    ebcov:status "machine" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "DocumentLoad.bum" ;
+    ebcov:rodinElement "load" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "doc∈InformationSet" ;
+    ebcov:guard "readable∈BOOL" ;
+    ebcov:guard "readable=TRUE" ;
+    ebcov:action "phase ≔ loaded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=pending, with a readable resource, before; phase=loaded and an information set after. p:document yields that information set. The address itself is a different sentence."@en ;
+    rdfs:label "document-load event"@en .
+
+xproc:EventB-load-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "DocumentLoad_flag.bum" ;
+    ebcov:rodinElement "load" ;
+    ebcov:refines "load" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "doc∈InformationSet" ;
+    ebcov:guard "readable∈BOOL" ;
+    ebcov:guard "readable=TRUE" ;
+    ebcov:action "phase ≔ loaded" ;
+    ebcov:action "documentLoaded ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=pending / phase=loaded / documentLoaded=TRUE. Concrete event of the same load."@en ;
+    rdfs:label "document-load concrete"@en .
+
+xproc:EventB-data a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "DocumentLoad_flag.bum" ;
+    ebcov:rodinElement "data" ;
+    ebcov:refines "load" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "doc∈InformationSet" ;
+    ebcov:guard "readable∈BOOL" ;
+    ebcov:guard "readable=TRUE" ;
+    ebcov:guard "wrapped∈BOOL" ;
+    ebcov:guard "wrapped=TRUE" ;
+    ebcov:action "phase ≔ loaded" ;
+    ebcov:action "documentLoaded ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=pending / wrapped=TRUE / phase=loaded. p:data wraps the resource and still yields an information set. The media-type choice is a different sentence."@en ;
+    rdfs:label "p:data load"@en .
+
+xproc:EventB-load-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "DocumentLoad_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=loaded⇔documentLoaded=TRUE. Gluing invariant. The proof links the load to the flag."@en ;
+    rdfs:label "document-load glue"@en .
+
+xproc:EventB-load-documentLoaded a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.13" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DocumentLoad_flag.bum" ;
+    ebcov:rodinElement "documentLoaded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: documentLoaded=TRUE. The flag records the load. It is not a new class."@en ;
+    rdfs:label "document-load flag"@en .
+

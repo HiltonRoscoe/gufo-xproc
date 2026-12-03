@@ -1,0 +1,28 @@
+machine StepRun /* A step run delivers an information set on an output. The step, the declaration, and the run stay distinct. The document is not the step. */
+
+sees StepRunCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event run /* Deliver one information set once inputs are ready. A non-XML value cannot take this event. */
+  any doc inputsReady
+  where
+  @grd_phase phase=idle
+  @grd_doc doc∈InformationSet
+  @grd_inputsReady_type inputsReady∈BOOL
+  @grd_inputsReady inputsReady=TRUE
+  then
+  @act_phase phase ≔ delivered
+  end
+
+end

@@ -1,0 +1,13 @@
+context SinkDiscardCtx /* Shallow context. Sinking a sequence is not delivery. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  received
+  sunk
+
+axioms
+  @phases partition(Phase,{received},{sunk}) /* After the documents arrive, and after they have been discarded. */
+
+end

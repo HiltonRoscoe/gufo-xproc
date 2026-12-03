@@ -1,0 +1,66 @@
+machine StepRun_flag /* Concrete flag for StepRun. iterate and recover strengthen the same delivery. */
+
+refines StepRun
+
+sees StepRunCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  outputReady /* Records that an information set was delivered. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_outputReady outputReady∈BOOL /* The flag is Boolean. */
+  @glue phase=delivered⇔outputReady=TRUE /* Gluing invariant. Delivery is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_outputReady outputReady ≔ FALSE
+  end
+
+  event run /* Same guards as the abstract run. The flag records delivery. */
+  refines run
+  any doc inputsReady
+  where
+  @grd_phase phase=idle
+  @grd_doc doc∈InformationSet
+  @grd_inputsReady_type inputsReady∈BOOL
+  @grd_inputsReady inputsReady=TRUE
+  then
+  @act_phase phase ≔ delivered
+  @act_outputReady outputReady ≔ TRUE
+  end
+
+  event iterate /* One iteration document is on the port current. The subpipeline still delivers an information set. */
+  refines run
+  any doc inputsReady onCurrent
+  where
+  @grd_phase phase=idle
+  @grd_doc doc∈InformationSet
+  @grd_inputsReady_type inputsReady∈BOOL
+  @grd_inputsReady inputsReady=TRUE
+  @grd_onCurrent_type onCurrent∈BOOL
+  @grd_onCurrent onCurrent=TRUE
+  then
+  @act_phase phase ≔ delivered
+  @act_outputReady outputReady ≔ TRUE
+  end
+
+  event recover /* After an error, the recovery subpipeline's outputs are the try's outputs. */
+  refines run
+  any doc inputsReady err
+  where
+  @grd_phase phase=idle
+  @grd_doc doc∈InformationSet
+  @grd_inputsReady_type inputsReady∈BOOL
+  @grd_inputsReady inputsReady=TRUE
+  @grd_err_type err∈BOOL
+  @grd_err err=TRUE
+  then
+  @act_phase phase ≔ delivered
+  @act_outputReady outputReady ≔ TRUE
+  end
+
+end

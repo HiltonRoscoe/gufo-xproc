@@ -1,0 +1,27 @@
+machine ForEachEmpty /* An empty iteration source does not run the subpipeline and produces an empty sequence. */
+
+sees ForEachEmptyCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event skip /* The source sequence is empty, so no contained run occurs. */
+  any sourceEmpty
+  where
+  @grd_phase phase=pending
+  @grd_sourceEmpty_type sourceEmpty∈BOOL
+  @grd_sourceEmpty sourceEmpty=TRUE
+  then
+  @act_phase phase ≔ empty
+  end
+
+end

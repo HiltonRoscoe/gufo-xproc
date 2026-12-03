@@ -1,0 +1,151 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-step-run> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc step-run Event-B coverage"@en ;
+    rdfs:comment "Delivery of an information set, one for-each iteration, and try recovery."@en .
+
+xproc:EventB-run-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "StepRunCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: idle before the run, delivered after. Phase is machine state for that pair. It is not a gUFO class."@en ;
+    rdfs:label "step-run phase"@en .
+
+xproc:EventB-run-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "context" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "StepRunCtx.buc" ;
+    ebcov:rodinElement "InformationSet" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: the delivered value is an information set. The set carries that class and does not redeclare it. A non-XML value is not a member."@en ;
+    rdfs:label "step-run information set"@en .
+
+xproc:EventB-run a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:clauseNumber "2.2.2" ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:clauseNumber "A.3" ;
+    ebcov:clauseNumber "7.1.1" ;
+    ebcov:clauseNumber "7.1.2" ;
+    ebcov:clauseNumber "7.1.3" ;
+    ebcov:clauseNumber "7.1.4" ;
+    ebcov:clauseNumber "7.1.5" ;
+    ebcov:clauseNumber "7.1.6" ;
+    ebcov:clauseNumber "7.1.8" ;
+    ebcov:clauseNumber "7.1.9" ;
+    ebcov:clauseNumber "7.1.10.1" ;
+    ebcov:clauseNumber "7.1.10.2" ;
+    ebcov:clauseNumber "7.1.10.3.1" ;
+    ebcov:clauseNumber "7.1.10.3.2" ;
+    ebcov:clauseNumber "7.1.10.4" ;
+    ebcov:clauseNumber "7.1.12" ;
+    ebcov:clauseNumber "7.1.13" ;
+    ebcov:clauseNumber "7.1.14" ;
+    ebcov:clauseNumber "7.1.15" ;
+    ebcov:clauseNumber "7.1.16" ;
+    ebcov:clauseNumber "7.1.17" ;
+    ebcov:clauseNumber "7.1.18" ;
+    ebcov:clauseNumber "7.1.19" ;
+    ebcov:clauseNumber "7.1.20" ;
+    ebcov:clauseNumber "7.1.21" ;
+    ebcov:clauseNumber "7.1.23" ;
+    ebcov:clauseNumber "7.1.25" ;
+    ebcov:clauseNumber "7.1.26" ;
+    ebcov:clauseNumber "7.1.27" ;
+    ebcov:clauseNumber "7.1.28" ;
+    ebcov:clauseNumber "7.1.29" ;
+    ebcov:clauseNumber "7.1.30" ;
+    ebcov:clauseNumber "7.1.31" ;
+    ebcov:status "machine" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "StepRun.bum" ;
+    ebcov:rodinElement "run" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "doc∈InformationSet" ;
+    ebcov:guard "inputsReady∈BOOL" ;
+    ebcov:guard "inputsReady=TRUE" ;
+    ebcov:action "phase ≔ delivered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=idle, with an information set and ready inputs, before; phase=delivered after. A step run delivers that information set. The step, the declaration, and the run stay three individuals. Non-XML input cannot take this event."@en ;
+    rdfs:label "step-run event"@en .
+
+xproc:EventB-run-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "StepRun_flag.bum" ;
+    ebcov:rodinElement "run" ;
+    ebcov:refines "run" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "doc∈InformationSet" ;
+    ebcov:guard "inputsReady∈BOOL" ;
+    ebcov:guard "inputsReady=TRUE" ;
+    ebcov:action "phase ≔ delivered" ;
+    ebcov:action "outputReady ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=idle / phase=delivered / outputReady=TRUE. Concrete event of the same delivery. It repeats the abstract guards and actions and sets outputReady."@en ;
+    rdfs:label "step-run concrete event"@en .
+
+xproc:EventB-iterate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "StepRun_flag.bum" ;
+    ebcov:rodinElement "iterate" ;
+    ebcov:refines "run" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "doc∈InformationSet" ;
+    ebcov:guard "inputsReady∈BOOL" ;
+    ebcov:guard "inputsReady=TRUE" ;
+    ebcov:guard "onCurrent∈BOOL" ;
+    ebcov:guard "onCurrent=TRUE" ;
+    ebcov:action "phase ≔ delivered" ;
+    ebcov:action "outputReady ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=idle / onCurrent=TRUE / phase=delivered. Clause 4.2 supplies each iteration document on the port current, and the subpipeline still delivers an information set."@en ;
+    rdfs:label "for-each iteration"@en .
+
+xproc:EventB-recover a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "StepRun_flag.bum" ;
+    ebcov:rodinElement "recover" ;
+    ebcov:refines "run" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "doc∈InformationSet" ;
+    ebcov:guard "inputsReady∈BOOL" ;
+    ebcov:guard "inputsReady=TRUE" ;
+    ebcov:guard "err∈BOOL" ;
+    ebcov:guard "err=TRUE" ;
+    ebcov:action "phase ≔ delivered" ;
+    ebcov:action "outputReady ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=idle / err=TRUE / phase=delivered. Clause 4.6 evaluates the recovery subpipeline after an error, and those outputs are the try outputs."@en ;
+    rdfs:label "try recovery"@en .
+
+xproc:EventB-run-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "StepRun_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=delivered⇔outputReady=TRUE. Gluing invariant. The proof links delivery to the flag."@en ;
+    rdfs:label "step-run glue"@en .
+
+xproc:EventB-run-outputReady a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StepRun_flag.bum" ;
+    ebcov:rodinElement "outputReady" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: outputReady=TRUE. The flag records delivery. It is not a new class."@en ;
+    rdfs:label "step-run flag"@en .
+

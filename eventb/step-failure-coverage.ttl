@@ -1,0 +1,71 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-step-failure> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc step-failure Event-B coverage"@en ;
+    rdfs:comment "A dynamic error outside a try fails the pipeline."@en .
+
+xproc:EventB-fail-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "StepFailureCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: running before, failed after. Phase is machine state. It is not a second error class."@en ;
+    rdfs:label "step-failure phase"@en .
+
+xproc:EventB-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "2.4.1" ;
+    ebcov:clauseNumber "2.12" ;
+    ebcov:status "machine" ;
+    ebcov:subject xproc:DynamicError ;
+    ebcov:rodinComponent "StepFailure.bum" ;
+    ebcov:rodinElement "fail" ;
+    ebcov:guard "phase=running" ;
+    ebcov:guard "insideTry∈BOOL" ;
+    ebcov:guard "insideTry=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/xproc#DynamicError; class: Transition; claim: phase=running and insideTry=FALSE before; phase=failed after. Outside a try, a dynamic error fails the pipeline. A serialization that is not namespace-well-formed, and a forbidden resource, are that same failure. The situation stays DynamicError, disjoint from StepError."@en ;
+    rdfs:label "step-failure event"@en .
+
+xproc:EventB-fail-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xproc:DynamicError ;
+    ebcov:rodinComponent "StepFailure_flag.bum" ;
+    ebcov:rodinElement "fail" ;
+    ebcov:refines "fail" ;
+    ebcov:guard "phase=running" ;
+    ebcov:guard "insideTry∈BOOL" ;
+    ebcov:guard "insideTry=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "pipelineFailed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/xproc#DynamicError; class: Transition; claim: phase=running / insideTry=FALSE / phase=failed / pipelineFailed=TRUE. Concrete event of the same pipeline failure."@en ;
+    rdfs:label "step-failure concrete"@en .
+
+xproc:EventB-fail-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xproc:DynamicError ;
+    ebcov:rodinComponent "StepFailure_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/xproc#DynamicError; class: Transition; claim: phase=failed⇔pipelineFailed=TRUE. Gluing invariant. The proof links pipeline failure to the flag."@en ;
+    rdfs:label "step-failure glue"@en .
+
+xproc:EventB-fail-pipelineFailed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StepFailure_flag.bum" ;
+    ebcov:rodinElement "pipelineFailed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: pipelineFailed=TRUE. The flag records pipeline failure. It is not a new class."@en ;
+    rdfs:label "step-failure flag"@en .
+

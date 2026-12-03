@@ -1,0 +1,35 @@
+machine ForEachEmpty_flag /* Concrete flag for ForEachEmpty. */
+
+refines ForEachEmpty
+
+sees ForEachEmptyCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  emptyOutputs /* Records the empty sequence. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_emptyOutputs emptyOutputs∈BOOL /* The flag is Boolean. */
+  @glue phase=empty⇔emptyOutputs=TRUE /* Gluing invariant. The empty sequence is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_emptyOutputs emptyOutputs ≔ FALSE
+  end
+
+  event skip /* Same guards as the abstract skip. The flag records the empty outputs. */
+  refines skip
+  any sourceEmpty
+  where
+  @grd_phase phase=pending
+  @grd_sourceEmpty_type sourceEmpty∈BOOL
+  @grd_sourceEmpty sourceEmpty=TRUE
+  then
+  @act_phase phase ≔ empty
+  @act_emptyOutputs emptyOutputs ≔ TRUE
+  end
+
+end

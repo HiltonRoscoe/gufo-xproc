@@ -1,0 +1,14 @@
+context StepRunCtx /* Shallow context. Phase is machine state. InformationSet is the imported carrier. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+  InformationSet /* Carrier set for infoset:InformationSet. Not a redeclaration. */
+
+constants
+  idle
+  delivered
+
+axioms
+  @phases partition(Phase,{idle},{delivered}) /* Before a run, and after the run has delivered a document. */
+
+end

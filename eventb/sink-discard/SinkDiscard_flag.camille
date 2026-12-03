@@ -1,0 +1,32 @@
+machine SinkDiscard_flag /* Concrete flag for SinkDiscard. */
+
+refines SinkDiscard
+
+sees SinkDiscardCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  sunkFlag /* Records that the sequence was discarded. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_sunkFlag sunkFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=sunk⇔sunkFlag=TRUE /* Gluing invariant. The discard is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ received
+  @init_sunkFlag sunkFlag ≔ FALSE
+  end
+
+  event sink /* Same guard as the abstract sink. The flag records the discard. */
+  refines sink
+  where
+  @grd_phase phase=received
+  then
+  @act_phase phase ≔ sunk
+  @act_sunkFlag sunkFlag ≔ TRUE
+  end
+
+end

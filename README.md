@@ -34,9 +34,12 @@ ontology/extracted-manifest.txt      re-extraction of references/
 ontology/provisions.tsv              requirement rows from that extraction
 cq/                                  competency-question catalogs the gate executes
 docs/clause-map.md                   edition table, then the phase map
+eventb/                              Camille developments and the Event-B coverage registry
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 ci/gate.ps1
 ```
+
+Event-B reads the same pinned recommendation. The closure document is `ontology/pipeline.ttl`. It reaches gUFO, markup, the information set, and XML Base. XPath 1.0 is not imported, so its machines are not restated. Infoset (`80424e018064bd94ff35aa3b9848e4ab283a1396`) and XML Base (`817676fa74313c0919394b93e8be95b2975ce23c`) have no Event-B model to restate, and markup has none. A step run that delivers an information set, an empty for-each, a dynamic error outside a try, a step error raised by `p:error`, a try that discards its first output, an identity copy, a sink, a static stop, and a document load are the developments under `eventb/`. The ordered concatenation of a for-each, and the union of sibling output ports, are recorded because the checker rejects `∪`. The count's decimal text and the compare step's two outcomes are recorded for the same reason: the checker has no cardinality operator and rejects a disjunction. The registries are not imported by a reasoned module.
 
 Write the clause map before adding a class. The spine declares no domain class. Do not fill it with a `gufo:Kind` of `gufo:Object`. For each construct that also exists in another ontology, record import, subclass, alignment, or citation in the module comment before the axiom. Do not add classes to another specification's namespace.

@@ -1,0 +1,28 @@
+machine DocumentLoad /* p:document reads a resource and yields an information set. The connection is not the document. The URI class is not in this closure. */
+
+sees DocumentLoadCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event load /* A readable resource yields one information set. */
+  any doc readable
+  where
+  @grd_phase phase=pending
+  @grd_doc doc∈InformationSet
+  @grd_readable_type readable∈BOOL
+  @grd_readable readable=TRUE
+  then
+  @act_phase phase ≔ loaded
+  end
+
+end

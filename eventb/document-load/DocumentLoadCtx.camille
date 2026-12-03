@@ -1,0 +1,14 @@
+context DocumentLoadCtx /* Shallow context. The loaded value is an information set. The URI is not a carrier. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+  InformationSet /* Carrier set for infoset:InformationSet. Not a redeclaration. */
+
+constants
+  pending
+  loaded
+
+axioms
+  @phases partition(Phase,{pending},{loaded}) /* Before the read, and after an information set has been loaded. */
+
+end
