@@ -1,0 +1,27 @@
+machine StaticStop /* A static error is fatal and is detected before any step is evaluated. The situation stays StaticError. It is not a step run. */
+
+sees StaticStopCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event stop /* Evaluation is not started once a static error has been detected. */
+  any staticFault
+  where
+  @grd_phase phase=open
+  @grd_staticFault_type staticFault∈BOOL
+  @grd_staticFault staticFault=TRUE
+  then
+  @act_phase phase ≔ stopped
+  end
+
+end

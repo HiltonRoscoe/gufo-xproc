@@ -1,0 +1,39 @@
+machine IdentityCopy_flag /* Concrete flag for IdentityCopy. The copy assignment is repeated. */
+
+refines IdentityCopy
+
+sees IdentityCopyCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  source /* Retained. The source information set. */
+  result /* Retained. The result information set. */
+  copiedFlag /* Records that the copy has been made. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_source source∈InformationSet /* The source stays an information set. */
+  @typing_result result∈InformationSet /* The result stays an information set. */
+  @typing_copiedFlag copiedFlag∈BOOL /* The flag is Boolean. */
+  @glue phase=copied⇔copiedFlag=TRUE /* Gluing invariant. The copy is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_source source ≔ sample
+  @init_result result ≔ other
+  @init_copiedFlag copiedFlag ≔ FALSE
+  end
+
+  event copy /* Same action as the abstract copy. The flag records it. */
+  refines copy
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ copied
+  @act_result result ≔ source
+  @act_copiedFlag copiedFlag ≔ TRUE
+  end
+
+end

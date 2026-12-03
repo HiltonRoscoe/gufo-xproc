@@ -1,0 +1,51 @@
+machine DocumentLoad_flag /* Concrete flag for DocumentLoad. p:data wraps a resource and still yields an information set. */
+
+refines DocumentLoad
+
+sees DocumentLoadCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  documentLoaded /* Records that an information set was loaded. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_documentLoaded documentLoaded∈BOOL /* The flag is Boolean. */
+  @glue phase=loaded⇔documentLoaded=TRUE /* Gluing invariant. The load is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_documentLoaded documentLoaded ≔ FALSE
+  end
+
+  event load /* Same guards as the abstract load. The flag records the information set. */
+  refines load
+  any doc readable
+  where
+  @grd_phase phase=pending
+  @grd_doc doc∈InformationSet
+  @grd_readable_type readable∈BOOL
+  @grd_readable readable=TRUE
+  then
+  @act_phase phase ≔ loaded
+  @act_documentLoaded documentLoaded ≔ TRUE
+  end
+
+  event data /* p:data encodes a resource, wraps it, and returns that document. */
+  refines load
+  any doc readable wrapped
+  where
+  @grd_phase phase=pending
+  @grd_doc doc∈InformationSet
+  @grd_readable_type readable∈BOOL
+  @grd_readable readable=TRUE
+  @grd_wrapped_type wrapped∈BOOL
+  @grd_wrapped wrapped=TRUE
+  then
+  @act_phase phase ≔ loaded
+  @act_documentLoaded documentLoaded ≔ TRUE
+  end
+
+end

@@ -1,0 +1,18 @@
+context IdentityCopyCtx /* Shallow context. sample and other inhabit the carrier. They are not OWL individuals. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+  InformationSet /* Carrier set for infoset:InformationSet. Not a redeclaration. */
+
+constants
+  pending
+  copied
+  sample
+  other
+
+axioms
+  @phases partition(Phase,{pending},{copied}) /* Before the copy, and after the result equals the source. */
+  @typing_sample sample∈InformationSet /* One inhabited information set. Not an enumeration member. */
+  @typing_other other∈InformationSet /* Another witness of the same carrier. Not a second class. */
+
+end

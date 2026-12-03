@@ -1,0 +1,104 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-static-stop> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc static-stop Event-B coverage"@en ;
+    rdfs:comment "A static error stops evaluation before any step runs."@en .
+
+xproc:EventB-stop-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "StaticStopCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: open before, stopped after. Phase is machine state. No step run is this event."@en ;
+    rdfs:label "static-stop phase"@en .
+
+xproc:EventB-stop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "2.13.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xproc:StaticError ;
+    ebcov:rodinComponent "StaticStop.bum" ;
+    ebcov:rodinElement "stop" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "staticFault∈BOOL" ;
+    ebcov:guard "staticFault=TRUE" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StaticError; class: Transition; claim: phase=open and staticFault=TRUE before; phase=stopped after. A static error is detected before any step is evaluated, and evaluation does not start. An unsupported backwards-compatible version is that same stop."@en ;
+    rdfs:label "static-stop event"@en .
+
+xproc:EventB-stop-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xproc:StaticError ;
+    ebcov:rodinComponent "StaticStop_flag.bum" ;
+    ebcov:rodinElement "stop" ;
+    ebcov:refines "stop" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "staticFault∈BOOL" ;
+    ebcov:guard "staticFault=TRUE" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "rejected ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StaticError; class: Transition; claim: phase=open / staticFault=TRUE / phase=stopped / rejected=TRUE. Concrete event of the same stop."@en ;
+    rdfs:label "static-stop concrete"@en .
+
+xproc:EventB-cycle a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xproc:StaticError ;
+    ebcov:rodinComponent "StaticStop_flag.bum" ;
+    ebcov:rodinElement "cycle" ;
+    ebcov:refines "stop" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "staticFault∈BOOL" ;
+    ebcov:guard "staticFault=TRUE" ;
+    ebcov:guard "cycle∈BOOL" ;
+    ebcov:guard "cycle=TRUE" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "rejected ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StaticError; class: Transition; claim: phase=open / cycle=TRUE / phase=stopped. A connection cycle is a static error and stops evaluation. The cycle of co-existing connections is a different sentence."@en ;
+    rdfs:label "connection cycle stop"@en .
+
+xproc:EventB-unconnected a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xproc:StaticError ;
+    ebcov:rodinComponent "StaticStop_flag.bum" ;
+    ebcov:rodinElement "unconnected" ;
+    ebcov:refines "stop" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "staticFault∈BOOL" ;
+    ebcov:guard "staticFault=TRUE" ;
+    ebcov:guard "unconnected∈BOOL" ;
+    ebcov:guard "unconnected=TRUE" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "rejected ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StaticError; class: Transition; claim: phase=open / unconnected=TRUE / phase=stopped. A declared input or a primary output with no connection is a static error and stops evaluation."@en ;
+    rdfs:label "unconnected port stop"@en .
+
+xproc:EventB-stop-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xproc:StaticError ;
+    ebcov:rodinComponent "StaticStop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StaticError; class: Transition; claim: phase=stopped⇔rejected=TRUE. Gluing invariant. The proof links the stop to the flag."@en ;
+    rdfs:label "static-stop glue"@en .
+
+xproc:EventB-stop-rejected a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StaticStop_flag.bum" ;
+    ebcov:rodinElement "rejected" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: rejected=TRUE. The flag records the stop. It is not a new class."@en ;
+    rdfs:label "static-stop flag"@en .
+

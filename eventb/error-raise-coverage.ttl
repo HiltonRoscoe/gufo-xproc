@@ -1,0 +1,66 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-error-raise> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc error-raise Event-B coverage"@en ;
+    rdfs:comment "p:error brings about a step error."@en .
+
+xproc:EventB-raise-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ErrorRaiseCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: running before, raised after. Phase is machine state. It is not DynamicError."@en ;
+    rdfs:label "error-raise phase"@en .
+
+xproc:EventB-raise a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:clauseNumber "7.1.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject xproc:StepError ;
+    ebcov:rodinComponent "ErrorRaise.bum" ;
+    ebcov:rodinElement "raise" ;
+    ebcov:guard "phase=running" ;
+    ebcov:action "phase ≔ raised" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StepError; class: Transition; claim: phase=running before; phase=raised after. p:error reports a failure of its own processing and delivers nothing on result. The carrier is StepError. DynamicError stays disjoint and is not in this carrier."@en ;
+    rdfs:label "error-raise event"@en .
+
+xproc:EventB-raise-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xproc:StepError ;
+    ebcov:rodinComponent "ErrorRaise_flag.bum" ;
+    ebcov:rodinElement "raise" ;
+    ebcov:refines "raise" ;
+    ebcov:guard "phase=running" ;
+    ebcov:action "phase ≔ raised" ;
+    ebcov:action "errorRaised ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StepError; class: Transition; claim: phase=running / phase=raised / errorRaised=TRUE. Concrete event of the same step error."@en ;
+    rdfs:label "error-raise concrete"@en .
+
+xproc:EventB-raise-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xproc:StepError ;
+    ebcov:rodinComponent "ErrorRaise_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StepError; class: Transition; claim: phase=raised⇔errorRaised=TRUE. Gluing invariant. The proof links the step error to the flag."@en ;
+    rdfs:label "error-raise glue"@en .
+
+xproc:EventB-raise-errorRaised a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ErrorRaise_flag.bum" ;
+    ebcov:rodinElement "errorRaised" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: errorRaised=TRUE. The flag records the step error. It is not a new class."@en ;
+    rdfs:label "error-raise flag"@en .
+

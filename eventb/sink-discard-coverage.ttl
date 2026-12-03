@@ -1,0 +1,62 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-sink-discard> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc sink-discard Event-B coverage"@en ;
+    rdfs:comment "p:sink discards its input."@en .
+
+xproc:EventB-sink-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.22" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SinkDiscardCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: received before, sunk after. Phase is machine state. The sink step stays distinct from the documents."@en ;
+    rdfs:label "sink phase"@en .
+
+xproc:EventB-sink a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.22" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SinkDiscard.bum" ;
+    ebcov:rodinElement "sink" ;
+    ebcov:guard "phase=received" ;
+    ebcov:action "phase ≔ sunk" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=received before; phase=sunk after. Clause 7.1.22 accepts a sequence and discards it, and the step has no output."@en ;
+    rdfs:label "sink event"@en .
+
+xproc:EventB-sink-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.22" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SinkDiscard_flag.bum" ;
+    ebcov:rodinElement "sink" ;
+    ebcov:refines "sink" ;
+    ebcov:guard "phase=received" ;
+    ebcov:action "phase ≔ sunk" ;
+    ebcov:action "sunkFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=received / phase=sunk / sunkFlag=TRUE. Concrete event of the same discard."@en ;
+    rdfs:label "sink concrete"@en .
+
+xproc:EventB-sink-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.22" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SinkDiscard_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=sunk⇔sunkFlag=TRUE. Gluing invariant. The proof links the discard to the flag."@en ;
+    rdfs:label "sink glue"@en .
+
+xproc:EventB-sink-sunkFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.22" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SinkDiscard_flag.bum" ;
+    ebcov:rodinElement "sunkFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: sunkFlag=TRUE. The flag records the discard. It is not a new class."@en ;
+    rdfs:label "sink flag"@en .
+

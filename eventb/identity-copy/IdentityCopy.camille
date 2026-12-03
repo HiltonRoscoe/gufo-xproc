@@ -1,0 +1,31 @@
+machine IdentityCopy /* p:identity makes the result information set a verbatim copy of the source. The step is not the document. */
+
+sees IdentityCopyCtx
+
+variables
+  phase /* Phase of this transition. */
+  source /* The input information set. */
+  result /* The output information set. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_source source∈InformationSet /* The source stays an information set. */
+  @typing_result result∈InformationSet /* The result stays an information set. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_source source ≔ sample
+  @init_result result ≔ other
+  end
+
+  event copy /* The result becomes the source information set. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ copied
+  @act_result result ≔ source
+  end
+
+end

@@ -1,0 +1,925 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-obligations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc Event-B obligations"@en ;
+    rdfs:comment "Recorded and left-in-owl sentences. The machines are the other registries."@en .
+
+xproc:EventB-front-matter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "title" ;
+    ebcov:clauseNumber "pin" ;
+    ebcov:clauseNumber "abstract" ;
+    ebcov:clauseNumber "status" ;
+    ebcov:clauseNumber "toc" ;
+    ebcov:clauseNumber "appendices" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:XProcLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XProcLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The front matter names the Recommendation of 11 May 2010. A heading is not a phase."@en ;
+    rdfs:label "front matter"@en .
+
+xproc:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:XProcLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XProcLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. Clause 1 introduces the language. The language is not a step run."@en ;
+    rdfs:label "language"@en .
+
+xproc:EventB-step-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Shape; claim: order of manufactured step names. Clause 2.1.1 gives each step one name, including a manufactured name. The names co-exist. The shape is not a phase."@en ;
+    rdfs:label "step names"@en .
+
+xproc:EventB-uri-deref a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.2.1 leaves caching and URI dereference implementation-defined. There is no single after-state."@en ;
+    rdfs:label "URI dereference"@en .
+
+xproc:EventB-primary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Port ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Port; class: Classification; claim: cardinality one primary input and one primary output. Clause 2.3 designates those ports. The implicit connection of sequential steps is present together with the steps. It is not a phase."@en ;
+    rdfs:label "primary ports"@en .
+
+xproc:EventB-connection-cycle a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Connection ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Connection; class: Shape; claim: cycle of co-existing connections. Clause 2.4 connects steps by ports. Those connections are present together. The shape is not a phase. The static error that a cycle stops evaluation is another sentence."@en ;
+    rdfs:label "connection cycle"@en .
+
+xproc:EventB-namespace-fixup a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject infoset:NamespaceInformationItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#NamespaceInformationItem; class: Undetermined; claim: unresolved. Clause 2.4.1 leaves the extent of namespace fixup on intermediate outputs implementation-defined. There is no single after-state. Infoset namespace items stay in their owner and are not restated."@en ;
+    rdfs:label "namespace fixup"@en .
+
+xproc:EventB-readable-ports a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Port ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Port; class: Shape; claim: order of readable ports in one environment. Clause 2.5 collects readable ports, the default readable port, and in-scope bindings as parts that co-exist. The shape is not a phase."@en ;
+    rdfs:label "readable ports"@en .
+
+xproc:EventB-readable-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Port ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Port; class: Transition; claim: EventBText rejects readable ≔ readable ∪ siblingOutputs because that assignment is not Event-B text at the union sign. Clause 2.5 adds the union of every sibling output port to the readable ports. That sentence is recorded and is not replaced by a presence flag."@en ;
+    rdfs:label "readable-port union"@en .
+
+xproc:EventB-xpath-expr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:XPathExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XPathExpression; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. An XPath expression is not a step run and not a subclass of an XPath 1.0 expression."@en ;
+    rdfs:label "XPath expression"@en .
+
+xproc:EventB-xpath-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:clauseNumber "2.6.2.1" ;
+    ebcov:clauseNumber "2.6.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:XPathExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XPathExpression; class: Undetermined; claim: unresolved. When xpath-version is absent, the XPath 1.0 or 2.0 processor is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "XPath version"@en .
+
+xproc:EventB-xpath-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. The value of an XPath expression is a node-set, boolean, number, or string of that edition, and that ontology is not imported."@en ;
+    rdfs:label "XPath result"@en .
+
+xproc:EventB-xpath-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6.1" ;
+    ebcov:clauseNumber "2.6.1.1" ;
+    ebcov:clauseNumber "2.6.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:XPathContext ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XPathContext; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. The context is a situation, not the expression and not the run."@en ;
+    rdfs:label "XPath context"@en .
+
+xproc:EventB-xpath-context-item a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6.1" ;
+    ebcov:clauseNumber "2.6.1.1" ;
+    ebcov:clauseNumber "2.6.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. The context node, position, and size are values of the XPath edition, and that ontology is not imported."@en ;
+    rdfs:label "XPath context item"@en .
+
+xproc:EventB-ext-system-property a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.1 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension system-property"@en .
+
+xproc:EventB-ext-iteration-position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.2 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension iteration-position"@en .
+
+xproc:EventB-ext-iteration-size a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.3 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension iteration-size"@en .
+
+xproc:EventB-ext-version-available a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.4 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension version-available"@en .
+
+xproc:EventB-ext-xpath-version-available a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.5 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension xpath-version-available"@en .
+
+xproc:EventB-ext-step-available a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.6 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension step-available"@en .
+
+xproc:EventB-ext-base-uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.7 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension base-uri"@en .
+
+xproc:EventB-ext-resolve-uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.8 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension resolve-uri"@en .
+
+xproc:EventB-ext-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.9 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension language"@en .
+
+xproc:EventB-ext-other a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.7.10 is an XPath extension function, and the XPath edition is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "extension other"@en .
+
+xproc:EventB-psvi a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.8 leaves PSVI annotations to implementations that support them. There is no single after-state, and no schema ontology is imported."@en ;
+    rdfs:label "PSVI"@en .
+
+xproc:EventB-variables a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Option ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Option; class: Shape; claim: order of in-scope names. Variables and options share one scope and may shadow each other. Those bindings co-exist. The shape is not a phase. A variable is not a second endurant beside an option."@en ;
+    rdfs:label "variables"@en .
+
+xproc:EventB-option a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Option ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Option; class: Classification; claim: inherence in exactly one step, functional string value. An option is a quality of a step. The value is part of that quality. It is not a phase."@en ;
+    rdfs:label "option"@en .
+
+xproc:EventB-option-outside a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Option ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Option; class: Undetermined; claim: unresolved. How a caller supplies an option value to the invoked pipeline is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "outside options"@en .
+
+xproc:EventB-parameters a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Port ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Port; class: Classification; claim: subclass parameter input port. A parameter port accepts name/value pairs and is still a port. There is no Parameter class. The primary parameter port has cardinality one."@en ;
+    rdfs:label "parameters"@en .
+
+xproc:EventB-parameter-outside a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.11" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. How a caller supplies pipeline parameters is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "outside parameters"@en .
+
+xproc:EventB-security a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.12" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Which steps are forbidden, and which privileges a resource requires, is implementation-dependent. There is no single after-state. The dynamic error itself is the pipeline-failure sentence."@en ;
+    rdfs:label "security"@en .
+
+xproc:EventB-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.13.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:XProcLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XProcLanguage; class: Classification; claim: subclass the 1.0 language. Backwards-compatible mode processes the pipeline as this language. The static error for an unsupported version is the static-stop sentence."@en ;
+    rdfs:label "version"@en .
+
+xproc:EventB-forwards-example a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.13.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The forwards-compatible example is one pipeline, not a law for every run."@en ;
+    rdfs:label "forwards example"@en .
+
+xproc:EventB-namespaces a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlns#. Clause 3.1 names Namespaces in XML 1.0 and 1.1, and that ontology is not imported."@en ;
+    rdfs:label "namespaces"@en .
+
+xproc:EventB-scoping a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Shape; claim: order of in-scope names. Clause 3.2 regions names that co-exist. The shape is not a phase."@en ;
+    rdfs:label "scoping"@en .
+
+xproc:EventB-xml-base a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlbase:BaseUri ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlbase#BaseUri; class: Classification; claim: inherence of the base URI quality on a pipeline document. xmlbase:BaseUri stays the quality. This development does not restate base-URI resolution."@en ;
+    rdfs:label "xml base"@en .
+
+xproc:EventB-xml-id a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. xml:id is a citation of 9 September 2005. This closure has no id class and no after-state for it."@en ;
+    rdfs:label "xml id"@en .
+
+xproc:EventB-connection a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "5.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Connection ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Connection; class: Classification; claim: a connection is a relator between two ports. p:pipe spells that relator. The element is not the connection, and the connection is not a step run."@en ;
+    rdfs:label "connection"@en .
+
+xproc:EventB-documentation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6" ;
+    ebcov:clauseNumber "5.16" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: documentation is ignored by a processor. It is not a step, not a port, and not a run. It has no before and no after."@en ;
+    rdfs:label "documentation"@en .
+
+xproc:EventB-pipeinfo a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:clauseNumber "5.17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: pipeinfo is ancillary annotation. It is not a step run. It has no before and no after."@en ;
+    rdfs:label "pipeinfo"@en .
+
+xproc:EventB-extension-attribute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Extension attributes are for an implementation. There is no single after-state."@en ;
+    rdfs:label "extension attribute"@en .
+
+xproc:EventB-use-when a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. use-when excludes an element when an XPath effective boolean value is false. That boolean is an XPath value, and the element is not a class of this closure."@en ;
+    rdfs:label "use-when"@en .
+
+xproc:EventB-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order of the grammar productions. The RELAX NG grammar is token syntax. The shape is not a phase."@en ;
+    rdfs:label "grammar"@en .
+
+xproc:EventB-common-errors a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:clauseNumber "static-errors" ;
+    ebcov:clauseNumber "E.2" ;
+    ebcov:clauseNumber "dynamic-errors" ;
+    ebcov:clauseNumber "E.3" ;
+    ebcov:clauseNumber "step-errors" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:StaticError ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StaticError; class: Classification; claim: the code names a value computation. Appendix E and the common-error list are a registry. One code is not its own class. The situations stay StaticError, DynamicError, and StepError."@en ;
+    rdfs:label "error registry"@en .
+
+xproc:EventB-pipeline-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:PipelineDocument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#PipelineDocument; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xmlbase#XmlDocument. A pipeline document is an XML document with a base URI. It is not a step and not a run."@en ;
+    rdfs:label "pipeline document"@en .
+
+xproc:EventB-example-4-1-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The example illustrates a pipeline. It is not a law for every run."@en ;
+    rdfs:label "pipeline example"@en .
+
+xproc:EventB-for-each-concat a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: EventBText rejects result ≔ result ∪ iteration because that assignment is not Event-B text at the union sign. Clause 4.2 concatenates each iteration sequence in order. That sentence is recorded and is not replaced by a presence flag."@en ;
+    rdfs:label "for-each concatenation"@en .
+
+xproc:EventB-iteration-xpath a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. The iteration position and size are XPath extension values, and that ontology is not imported."@en ;
+    rdfs:label "iteration position"@en .
+
+xproc:EventB-example-4-2-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The for-each example is one pipeline, not a law for every run."@en ;
+    rdfs:label "for-each example"@en .
+
+xproc:EventB-viewport-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#Step. A viewport is still a step. It is not a separate particular."@en ;
+    rdfs:label "viewport step"@en .
+
+xproc:EventB-viewport-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. A viewport selects nodes by an XPath match and replaces them. Those nodes are not a class of this closure. The sentence is not replaced by a flag."@en ;
+    rdfs:label "viewport match"@en .
+
+xproc:EventB-example-4-3-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The viewport example is one pipeline, not a law for every run."@en ;
+    rdfs:label "viewport example"@en .
+
+xproc:EventB-choose-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:XPathContext ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XPathContext; class: Undetermined; claim: unresolved. The choose context is an XPath 1.0 empty document or an XPath 2.0 undefined item, and the version is implementation-defined. There is no single after-state."@en ;
+    rdfs:label "choose context"@en .
+
+xproc:EventB-when-otherwise a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.2" ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Shape; claim: order of when and otherwise branches. The branches co-exist in the choose. The shape is not a phase."@en ;
+    rdfs:label "choose branches"@en .
+
+xproc:EventB-choose-test a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.2" ;
+    ebcov:clauseNumber "4.4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. The first when whose XPath test is true is selected, else the default. The test value is an XPath boolean and is not imported. The sentence is not replaced by a selected flag."@en ;
+    rdfs:label "choose test"@en .
+
+xproc:EventB-example-4-4-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The choose example is one pipeline, not a law for every run."@en ;
+    rdfs:label "choose example"@en .
+
+xproc:EventB-example-4-5-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The group example is one pipeline, not a law for every run. A group is still a step."@en ;
+    rdfs:label "group example"@en .
+
+xproc:EventB-error-vocabulary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6.1.1" ;
+    ebcov:clauseNumber "4.6.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The error vocabulary should be a c:errors document, and its messages are not a single value. There is no single after-state."@en ;
+    rdfs:label "error vocabulary"@en .
+
+xproc:EventB-example-4-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6.1.3" ;
+    ebcov:clauseNumber "4.6.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The try examples are pipelines, not a law for every run."@en ;
+    rdfs:label "try example"@en .
+
+xproc:EventB-extension-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Which extension step types exist is implementation-defined. There is no single after-state. A provided extension step is still a step."@en ;
+    rdfs:label "extension step"@en .
+
+xproc:EventB-port a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Port ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Port; class: Classification; claim: a port is not a step, not a run, and not an information item. Primary and sequence are qualities of the port."@en ;
+    rdfs:label "port"@en .
+
+xproc:EventB-elements a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1.1" ;
+    ebcov:clauseNumber "5.1.2.1" ;
+    ebcov:clauseNumber "5.1.2.2" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.5" ;
+    ebcov:clauseNumber "5.6" ;
+    ebcov:clauseNumber "5.7.4" ;
+    ebcov:clauseNumber "5.7.5" ;
+    ebcov:clauseNumber "5.8.1" ;
+    ebcov:clauseNumber "5.8.2" ;
+    ebcov:clauseNumber "5.9" ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:clauseNumber "5.12" ;
+    ebcov:clauseNumber "5.15" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Port ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Port; class: Classification; claim: disjoint from the element that spells it. The element is not the port, option, connection, or declaration. No element class is redeclared."@en ;
+    rdfs:label "spelling elements"@en .
+
+xproc:EventB-variable-select a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. A variable select expression yields an XPath value, and that ontology is not imported. The element is not a class."@en ;
+    rdfs:label "variable select"@en .
+
+xproc:EventB-option-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:Option ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Option; class: Classification; claim: inherence in one step. p:option spells the quality. The element is not the option."@en ;
+    rdfs:label "option element"@en .
+
+xproc:EventB-with-option a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. p:with-option computes a value by XPath, and that ontology is not imported."@en ;
+    rdfs:label "with-option"@en .
+
+xproc:EventB-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:StepDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun https://hiltonroscoe.com/ns/gufo/xproc#PipelineDocument. A declaration is not a run and not the pipeline document."@en ;
+    rdfs:label "step declaration"@en .
+
+xproc:EventB-document-uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.13" ;
+    ebcov:clauseNumber "7.1.14" ;
+    ebcov:clauseNumber "7.1.24" ;
+    ebcov:clauseNumber "7.1.15" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uri#. p:document, p:load, p:store, and p:make-absolute-uris name a URI. The URI ontology is not imported, and base-URI resolution is not restated. The information set that a readable resource yields is the document-load sentence."@en ;
+    rdfs:label "document URI"@en .
+
+xproc:EventB-data-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.14" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. When a p:data resource has no content type, the inferred media type is implementation-dependent. There is no single after-state."@en ;
+    rdfs:label "p:data media type"@en .
+
+xproc:EventB-decl-AddAttributeStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:AddAttributeStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#AddAttributeStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:add-attribute is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:add-attribute declaration"@en .
+
+xproc:EventB-decl-AddXmlBaseStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:AddXmlBaseStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#AddXmlBaseStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:add-xml-base is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:add-xml-base declaration"@en .
+
+xproc:EventB-decl-CompareStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:CompareStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#CompareStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:compare is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:compare declaration"@en .
+
+xproc:EventB-decl-CountStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:CountStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#CountStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:count is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:count declaration"@en .
+
+xproc:EventB-decl-DeleteStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:DeleteStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#DeleteStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:delete is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:delete declaration"@en .
+
+xproc:EventB-decl-DirectoryListStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:DirectoryListStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#DirectoryListStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:directory-list is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:directory-list declaration"@en .
+
+xproc:EventB-decl-ErrorStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:ErrorStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#ErrorStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:error is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:error declaration"@en .
+
+xproc:EventB-decl-EscapeMarkupStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:EscapeMarkupStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#EscapeMarkupStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:escape-markup is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:escape-markup declaration"@en .
+
+xproc:EventB-decl-FilterStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:FilterStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#FilterStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:filter is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:filter declaration"@en .
+
+xproc:EventB-decl-InsertStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.12" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:InsertStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#InsertStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:insert is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:insert declaration"@en .
+
+xproc:EventB-decl-LabelElementsStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.13" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:LabelElementsStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#LabelElementsStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:label-elements is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:label-elements declaration"@en .
+
+xproc:EventB-decl-LoadStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:LoadStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#LoadStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:load is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:load declaration"@en .
+
+xproc:EventB-decl-MakeAbsoluteUrisStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.15" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:MakeAbsoluteUrisStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#MakeAbsoluteUrisStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:make-absolute-uris is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:make-absolute-uris declaration"@en .
+
+xproc:EventB-decl-NamespaceRenameStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.16" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:NamespaceRenameStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#NamespaceRenameStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:namespace-rename is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:namespace-rename declaration"@en .
+
+xproc:EventB-decl-PackStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:PackStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#PackStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:pack is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:pack declaration"@en .
+
+xproc:EventB-decl-ParametersStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.18" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:ParametersStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#ParametersStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:parameters is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:parameters declaration"@en .
+
+xproc:EventB-decl-RenameStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.19" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:RenameStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#RenameStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:rename is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:rename declaration"@en .
+
+xproc:EventB-decl-ReplaceStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.20" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:ReplaceStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#ReplaceStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:replace is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:replace declaration"@en .
+
+xproc:EventB-decl-SetAttributesStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.21" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:SetAttributesStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#SetAttributesStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:set-attributes is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:set-attributes declaration"@en .
+
+xproc:EventB-decl-SinkStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.22" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:SinkStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#SinkStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:sink is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:sink declaration"@en .
+
+xproc:EventB-decl-SplitSequenceStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.23" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:SplitSequenceStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#SplitSequenceStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:split-sequence is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:split-sequence declaration"@en .
+
+xproc:EventB-decl-StoreStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.24" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:StoreStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StoreStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:store is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:store declaration"@en .
+
+xproc:EventB-decl-StringReplaceStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.25" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:StringReplaceStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StringReplaceStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:string-replace is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:string-replace declaration"@en .
+
+xproc:EventB-decl-UnescapeMarkupStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.26" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:UnescapeMarkupStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#UnescapeMarkupStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:unescape-markup is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:unescape-markup declaration"@en .
+
+xproc:EventB-decl-UnwrapStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.27" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:UnwrapStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#UnwrapStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:unwrap is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:unwrap declaration"@en .
+
+xproc:EventB-decl-WrapStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.28" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:WrapStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#WrapStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:wrap is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:wrap declaration"@en .
+
+xproc:EventB-decl-WrapSequenceStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.29" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:WrapSequenceStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#WrapSequenceStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:wrap-sequence is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:wrap-sequence declaration"@en .
+
+xproc:EventB-decl-XIncludeStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.30" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:XIncludeStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XIncludeStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:xinclude is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:xinclude declaration"@en .
+
+xproc:EventB-decl-XsltStep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.31" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:XsltStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XsltStep; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xproc#StepDeclaration, disjoint https://hiltonroscoe.com/ns/gufo/xproc#StepRun. p:xslt is a step declaration. It is not the run, not an XML element, and not an information item."@en ;
+    rdfs:label "p:xslt declaration"@en .
+
+xproc:EventB-xpath-edit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.1" ;
+    ebcov:clauseNumber "7.1.2" ;
+    ebcov:clauseNumber "7.1.5" ;
+    ebcov:clauseNumber "7.1.8" ;
+    ebcov:clauseNumber "7.1.9" ;
+    ebcov:clauseNumber "7.1.12" ;
+    ebcov:clauseNumber "7.1.13" ;
+    ebcov:clauseNumber "7.1.16" ;
+    ebcov:clauseNumber "7.1.19" ;
+    ebcov:clauseNumber "7.1.20" ;
+    ebcov:clauseNumber "7.1.21" ;
+    ebcov:clauseNumber "7.1.23" ;
+    ebcov:clauseNumber "7.1.25" ;
+    ebcov:clauseNumber "7.1.26" ;
+    ebcov:clauseNumber "7.1.27" ;
+    ebcov:clauseNumber "7.1.28" ;
+    ebcov:clauseNumber "7.1.29" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. These steps select or rewrite nodes by an XPath match or expression. Those nodes are not a class of this closure. The result document, when one is delivered, is the step-run sentence. The edit is not replaced by a flag."@en ;
+    rdfs:label "XPath tree edit"@en .
+
+xproc:EventB-compare-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: EventBText rejects phase=same∨phase=different because that predicate is not Event-B text at the disjunction. Clause 7.1.3 returns whether two documents are the same or different. That sentence is recorded and is not replaced by one compared flag."@en ;
+    rdfs:label "compare outcome"@en .
+
+xproc:EventB-count-digits a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: EventBText rejects card as an unknown operator. Clause 7.1.4 writes the decimal representation of the number of source documents into the result. That sentence is recorded and is not replaced by a presence flag."@en ;
+    rdfs:label "count digits"@en .
+
+xproc:EventB-http a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.10.1" ;
+    ebcov:clauseNumber "7.1.10.2" ;
+    ebcov:clauseNumber "7.1.10.3.1" ;
+    ebcov:clauseNumber "7.1.10.3.2" ;
+    ebcov:clauseNumber "7.1.10.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The HTTP request, response, and status rules are algorithms with implementation-defined protocol details. There is no single after-state. The declaration is HttpRequestStep."@en ;
+    rdfs:label "HTTP request"@en .
+
+xproc:EventB-http-example a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.10.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The HTTP example is one request, not a law for every run."@en ;
+    rdfs:label "HTTP example"@en .
+
+xproc:EventB-step-error-merge a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:clauseNumber "7.1.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:StepError ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StepError; class: Conflict; claim: conflict 1. The edition calls the failure p:error generates a dynamic error, and the ontology keeps StepError disjoint from DynamicError. The raise machine does not put both classes in one carrier."@en ;
+    rdfs:label "step error not merged"@en .
+
+xproc:EventB-directory a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A directory listing depends on the filesystem the processor can see. There is no single after-state for which entries appear. The result document, when delivered, is the step-run sentence."@en ;
+    rdfs:label "directory list"@en .
+
+xproc:EventB-xml-base-attr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uri#. p:add-xml-base writes a base URI value, and the URI ontology is not imported. xmlbase:BaseUri stays the quality and its resolution is not restated. The matched elements are an XPath selection."@en ;
+    rdfs:label "add xml base"@en .
+
+xproc:EventB-split a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.23" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. p:split-sequence copies a document to matched or not-matched according to an XPath test. That boolean is not imported. The sentence is not replaced by a flag."@en ;
+    rdfs:label "split sequence"@en .
+
+xproc:EventB-xinclude a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.30" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xinclude#. p:xinclude performs XInclude inclusion. No XInclude ontology is imported. The sentence is not replaced by a flag."@en ;
+    rdfs:label "xinclude"@en .
+
+xproc:EventB-xslt-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.31" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:StylesheetDocument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#StylesheetDocument; class: Classification; claim: a stylesheet document on a stylesheet port. p:xslt is a step declaration. It is not an XSLT template, not the stylesheet document, and not the run."@en ;
+    rdfs:label "xslt binding"@en .
+
+xproc:EventB-xslt-transform a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.31" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xslt#. The transformation rules are the XSLT edition, and that ontology is not imported. The result document, when delivered, is the step-run sentence. The transform is not replaced by a flag."@en ;
+    rdfs:label "xslt transform"@en .
+
+xproc:EventB-optional-7-2-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.1 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.1"@en .
+
+xproc:EventB-optional-7-2-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.2 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.2"@en .
+
+xproc:EventB-optional-7-2-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.3 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.3"@en .
+
+xproc:EventB-optional-7-2-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.4 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.4"@en .
+
+xproc:EventB-optional-7-2-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.5 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.5"@en .
+
+xproc:EventB-optional-7-2-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.6 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.6"@en .
+
+xproc:EventB-optional-7-2-7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.7 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.7"@en .
+
+xproc:EventB-optional-7-2-8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.8 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.8"@en .
+
+xproc:EventB-optional-7-2-10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#Step; class: Undetermined; claim: unresolved. Clause 7.2.10 is an optional step. Whether a processor provides it is not required. There is no single after-state. When it is provided, it is still an atomic step."@en ;
+    rdfs:label "optional 7.2.10"@en .
+
+xproc:EventB-optional-example a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.9.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The optional-step example is one pipeline, not a law for every run."@en ;
+    rdfs:label "optional example"@en .
+
+xproc:EventB-serialization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/serialization#. Serialization options name the 23 January 2007 specification. The 3.1 serialization ontology is not that edition and is not imported."@en ;
+    rdfs:label "serialization"@en .
+
+xproc:EventB-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:XProcConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XProcConformance; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. Conformance is the constraint a processor meets. Optional steps are not extra classes."@en ;
+    rdfs:label "conformance"@en .
+
+xproc:EventB-impl-defined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xproc:XProcConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#XProcConformance; class: Undetermined; claim: unresolved. Appendices A.1 and A.2 list implementation-defined and implementation-dependent features. There is no single after-state."@en ;
+    rdfs:label "implementation-defined features"@en .
+
+xproc:EventB-infoset-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Classification; claim: a port carries an information set. The link stays as it is. Infoset property presence is not restated. Delivery of that information set is the step-run sentence."@en ;
+    rdfs:label "infoset conformance"@en .
+
+xproc:EventB-references a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.1" ;
+    ebcov:clauseNumber "B.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: the normative and non-normative references are citations. The list is not a second taxonomy of steps. It has no before and no after."@en ;
+    rdfs:label "references"@en .
+
+xproc:EventB-glossary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: the glossary names classes already introduced. It is not a second taxonomy. It has no before and no after."@en ;
+    rdfs:label "glossary"@en .
+
+xproc:EventB-guidance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F" ;
+    ebcov:clauseNumber "G" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: non-normative guidance. Appendices F and G do not change a phase."@en ;
+    rdfs:label "guidance"@en .
+
+xproc:EventB-parallel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "H" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Undetermined; claim: unresolved. Appendix H lets an implementation run independent steps sequentially or in parallel. Side effects have no single order. Parallelism is not a second kind of step run."@en ;
+    rdfs:label "parallelism"@en .
+
+xproc:EventB-media-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I.1" ;
+    ebcov:clauseNumber "I.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xproc:PipelineDocument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xproc#PipelineDocument; class: Classification; claim: the media type application/xproc+xml names a pipeline document. The registration is not a second document class. It has no before and no after."@en ;
+    rdfs:label "media type"@en .
+

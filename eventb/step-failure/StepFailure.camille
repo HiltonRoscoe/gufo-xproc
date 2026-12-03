@@ -1,0 +1,27 @@
+machine StepFailure /* Outside a try, a dynamic error fails the whole pipeline. The situation stays DynamicError, not the run and not a step error. */
+
+sees StepFailureCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ running
+  end
+
+  event fail /* A dynamic error propagates when no try encloses it. */
+  any insideTry
+  where
+  @grd_phase phase=running
+  @grd_insideTry_type insideTry∈BOOL
+  @grd_insideTry insideTry=FALSE
+  then
+  @act_phase phase ≔ failed
+  end
+
+end

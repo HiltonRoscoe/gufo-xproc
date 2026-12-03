@@ -1,0 +1,13 @@
+context ErrorRaiseCtx /* Shallow context. Raising a step error is not the pipeline-failure phase. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  running
+  raised
+
+axioms
+  @phases partition(Phase,{running},{raised}) /* During the step, and after it has reported its own failure. */
+
+end

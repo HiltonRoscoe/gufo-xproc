@@ -1,0 +1,66 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-for-each-empty> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc for-each empty Event-B coverage"@en ;
+    rdfs:comment "An empty iteration source produces an empty sequence."@en .
+
+xproc:EventB-skip-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ForEachEmptyCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: pending before, empty after. Phase is machine state. The empty sequence is not an information-set individual."@en ;
+    rdfs:label "for-each empty phase"@en .
+
+xproc:EventB-skip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ForEachEmpty.bum" ;
+    ebcov:rodinElement "skip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "sourceEmpty∈BOOL" ;
+    ebcov:guard "sourceEmpty=TRUE" ;
+    ebcov:action "phase ≔ empty" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=pending and sourceEmpty=TRUE before; phase=empty after. Clause 4.2 does not run the subpipeline when the iteration source is empty, and every output is an empty sequence."@en ;
+    rdfs:label "for-each empty event"@en .
+
+xproc:EventB-skip-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ForEachEmpty_flag.bum" ;
+    ebcov:rodinElement "skip" ;
+    ebcov:refines "skip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "sourceEmpty∈BOOL" ;
+    ebcov:guard "sourceEmpty=TRUE" ;
+    ebcov:action "phase ≔ empty" ;
+    ebcov:action "emptyOutputs ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=pending / sourceEmpty=TRUE / phase=empty / emptyOutputs=TRUE. Concrete event of the same empty sequence."@en ;
+    rdfs:label "for-each empty concrete"@en .
+
+xproc:EventB-skip-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ForEachEmpty_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=empty⇔emptyOutputs=TRUE. Gluing invariant. The proof links the empty sequence to the flag."@en ;
+    rdfs:label "for-each empty glue"@en .
+
+xproc:EventB-skip-emptyOutputs a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ForEachEmpty_flag.bum" ;
+    ebcov:rodinElement "emptyOutputs" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: emptyOutputs=TRUE. The flag records the empty sequence. It is not a new class."@en ;
+    rdfs:label "for-each empty flag"@en .
+

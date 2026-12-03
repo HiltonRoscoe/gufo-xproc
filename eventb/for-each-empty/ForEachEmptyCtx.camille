@@ -1,0 +1,13 @@
+context ForEachEmptyCtx /* Shallow context. The empty sequence is not an information-set individual. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  pending
+  empty
+
+axioms
+  @phases partition(Phase,{pending},{empty}) /* Before the for-each, and after it has produced an empty sequence. */
+
+end

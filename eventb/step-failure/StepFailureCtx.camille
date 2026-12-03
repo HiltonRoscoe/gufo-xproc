@@ -1,0 +1,13 @@
+context StepFailureCtx /* Shallow context. The failure phase is machine state. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  running
+  failed
+
+axioms
+  @phases partition(Phase,{running},{failed}) /* During evaluation, and after the pipeline has failed. */
+
+end

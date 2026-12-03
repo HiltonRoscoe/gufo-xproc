@@ -1,0 +1,66 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-try-abandon> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc try-abandon Event-B coverage"@en ;
+    rdfs:comment "A failing try subpipeline discards its output."@en .
+
+xproc:EventB-abandon-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TryAbandonCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: running before, abandoned after. Phase is machine state. Discarded output is not identified with the step."@en ;
+    rdfs:label "try-abandon phase"@en .
+
+xproc:EventB-abandon a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TryAbandon.bum" ;
+    ebcov:rodinElement "abandon" ;
+    ebcov:guard "phase=running" ;
+    ebcov:guard "err∈BOOL" ;
+    ebcov:guard "err=TRUE" ;
+    ebcov:action "phase ≔ abandoned" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=running and err=TRUE before; phase=abandoned after. Clause 4.6 discards the initial subpipeline output when that subpipeline fails. Recovery delivery is a different sentence."@en ;
+    rdfs:label "try-abandon event"@en .
+
+xproc:EventB-abandon-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TryAbandon_flag.bum" ;
+    ebcov:rodinElement "abandon" ;
+    ebcov:refines "abandon" ;
+    ebcov:guard "phase=running" ;
+    ebcov:guard "err∈BOOL" ;
+    ebcov:guard "err=TRUE" ;
+    ebcov:action "phase ≔ abandoned" ;
+    ebcov:action "outputAbandoned ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=running / err=TRUE / phase=abandoned / outputAbandoned=TRUE. Concrete event of the same discard."@en ;
+    rdfs:label "try-abandon concrete"@en .
+
+xproc:EventB-abandon-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TryAbandon_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: phase=abandoned⇔outputAbandoned=TRUE. Gluing invariant. The proof links abandonment to the flag."@en ;
+    rdfs:label "try-abandon glue"@en .
+
+xproc:EventB-abandon-outputAbandoned a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TryAbandon_flag.bum" ;
+    ebcov:rodinElement "outputAbandoned" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: outputAbandoned=TRUE. The flag records the discarded output. It is not a new class."@en ;
+    rdfs:label "try-abandon flag"@en .
+
