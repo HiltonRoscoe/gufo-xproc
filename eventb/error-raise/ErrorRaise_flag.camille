@@ -1,0 +1,32 @@
+machine ErrorRaise_flag /* Concrete flag for ErrorRaise. */
+
+refines ErrorRaise
+
+sees ErrorRaiseCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  errorRaised /* Records the step error. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_errorRaised errorRaised∈BOOL /* The flag is Boolean. */
+  @glue phase=raised⇔errorRaised=TRUE /* Gluing invariant. The raised step error is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ running
+  @init_errorRaised errorRaised ≔ FALSE
+  end
+
+  event raise /* Same guard as the abstract raise. The flag records the step error. */
+  refines raise
+  where
+  @grd_phase phase=running
+  then
+  @act_phase phase ≔ raised
+  @act_errorRaised errorRaised ≔ TRUE
+  end
+
+end

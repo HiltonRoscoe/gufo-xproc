@@ -1,0 +1,13 @@
+context StaticStopCtx /* Shallow context. Detection happens before any step run. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  open
+  stopped
+
+axioms
+  @phases partition(Phase,{open},{stopped}) /* Before evaluation is attempted, and after a static error has stopped it. */
+
+end

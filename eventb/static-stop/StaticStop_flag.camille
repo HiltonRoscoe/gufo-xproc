@@ -1,0 +1,63 @@
+machine StaticStop_flag /* Concrete flag for StaticStop. A cycle and an unconnected port are stronger guards of the same stop. */
+
+refines StaticStop
+
+sees StaticStopCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  rejected /* Records that evaluation was stopped. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_rejected rejected∈BOOL /* The flag is Boolean. */
+  @glue phase=stopped⇔rejected=TRUE /* Gluing invariant. The stop is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_rejected rejected ≔ FALSE
+  end
+
+  event stop /* Same guards as the abstract stop. The flag records the rejection. */
+  refines stop
+  any staticFault
+  where
+  @grd_phase phase=open
+  @grd_staticFault_type staticFault∈BOOL
+  @grd_staticFault staticFault=TRUE
+  then
+  @act_phase phase ≔ stopped
+  @act_rejected rejected ≔ TRUE
+  end
+
+  event cycle /* A connection cycle is a static error. It stops evaluation the same way. */
+  refines stop
+  any staticFault cycle
+  where
+  @grd_phase phase=open
+  @grd_staticFault_type staticFault∈BOOL
+  @grd_staticFault staticFault=TRUE
+  @grd_cycle_type cycle∈BOOL
+  @grd_cycle cycle=TRUE
+  then
+  @act_phase phase ≔ stopped
+  @act_rejected rejected ≔ TRUE
+  end
+
+  event unconnected /* A required port with no connection is a static error. It stops evaluation the same way. */
+  refines stop
+  any staticFault unconnected
+  where
+  @grd_phase phase=open
+  @grd_staticFault_type staticFault∈BOOL
+  @grd_staticFault staticFault=TRUE
+  @grd_unconnected_type unconnected∈BOOL
+  @grd_unconnected unconnected=TRUE
+  then
+  @act_phase phase ≔ stopped
+  @act_rejected rejected ≔ TRUE
+  end
+
+end

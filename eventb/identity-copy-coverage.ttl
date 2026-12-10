@@ -1,0 +1,76 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xproc: <https://hiltonroscoe.com/ns/gufo/xproc#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+
+# Behavioral sentences of XProc 1.0. Not part of the reasoned ontology.
+# This registry does not import the XProc ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xproc#eventb-identity-copy> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XProc identity-copy Event-B coverage"@en ;
+    rdfs:comment "p:identity copies an information set."@en .
+
+xproc:EventB-copy-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.11" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "IdentityCopyCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: pending before, copied after. Phase is machine state. It is not the identity step declaration."@en ;
+    rdfs:label "identity phase"@en .
+
+xproc:EventB-copy-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.11" ;
+    ebcov:status "context" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "IdentityCopyCtx.buc" ;
+    ebcov:rodinElement "InformationSet" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: source and result are information sets. sample and other only witness that the carrier is inhabited. They are not OWL individuals and not an enumeration."@en ;
+    rdfs:label "identity information set"@en .
+
+xproc:EventB-copy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.11" ;
+    ebcov:status "machine" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "IdentityCopy.bum" ;
+    ebcov:rodinElement "copy" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ copied" ;
+    ebcov:action "result ≔ source" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=pending before; phase=copied and result=source after. Clause 7.1.11 makes the output a verbatim copy of the input information set. The step stays distinct from that document."@en ;
+    rdfs:label "identity copy event"@en .
+
+xproc:EventB-copy-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "IdentityCopy_flag.bum" ;
+    ebcov:rodinElement "copy" ;
+    ebcov:refines "copy" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ copied" ;
+    ebcov:action "result ≔ source" ;
+    ebcov:action "copiedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=pending / phase=copied / result=source / copiedFlag=TRUE. Concrete event of the same copy."@en ;
+    rdfs:label "identity copy concrete"@en .
+
+xproc:EventB-copy-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.11" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationSet ;
+    ebcov:rodinComponent "IdentityCopy_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationSet; class: Transition; claim: phase=copied⇔copiedFlag=TRUE. Gluing invariant. The proof links the copy to the flag."@en ;
+    rdfs:label "identity glue"@en .
+
+xproc:EventB-copy-copiedFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.11" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "IdentityCopy_flag.bum" ;
+    ebcov:rodinElement "copiedFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xproc#StepRun; carrier: none; class: Transition; claim: copiedFlag=TRUE. The flag records the copy. It is not a new class."@en ;
+    rdfs:label "identity flag"@en .
+

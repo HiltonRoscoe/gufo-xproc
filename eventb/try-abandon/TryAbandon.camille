@@ -1,0 +1,27 @@
+machine TryAbandon /* When the initial subpipeline of a try fails, its output is discarded. The discarded document is not identified with the step. */
+
+sees TryAbandonCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ running
+  end
+
+  event abandon /* An error in the initial subpipeline discards whatever it produced. */
+  any err
+  where
+  @grd_phase phase=running
+  @grd_err_type err∈BOOL
+  @grd_err err=TRUE
+  then
+  @act_phase phase ≔ abandoned
+  end
+
+end

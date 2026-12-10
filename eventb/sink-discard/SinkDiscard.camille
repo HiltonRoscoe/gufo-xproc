@@ -1,0 +1,24 @@
+machine SinkDiscard /* p:sink accepts documents and discards them. It has no output. The step is not the documents. */
+
+sees SinkDiscardCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ received
+  end
+
+  event sink /* Discard the received sequence. No result port is written. */
+  where
+  @grd_phase phase=received
+  then
+  @act_phase phase ≔ sunk
+  end
+
+end
